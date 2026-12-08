@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devoir STI 2 h — corrigé</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  p:has(+ .rep) { break-after: avoid; }   /* le numéro de question reste avec sa réponse */
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  .ligne { border-bottom: 1px dotted #777; height: 19px; margin: 0 0 2px; }   /* zone de réponse sur le sujet (STI) : répéter la div */
+  td.vide { min-width: 50px; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">CORRIGÉ — DEVOIR DE SYNTHÈSE STI (ENTRAÎNEMENT)</td></tr>
+  <tr><td>Épreuve : <b>STI</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>2 h · <b>20 points</b></td></tr>
+</table>
+<div class="mention">Corrigé rédigé comme une copie de bac. Requêtes exécutées sur une base de test, page ouverte dans un navigateur et JavaScript testé. Les points sont dans les cases bleues.</div>
+
+<main>
+  <h2 class="exo">Partie A — Gestion de la base de données <span class="pts-exo">(12 points)</span></h2>
+
+  <h3 class="partie">Exercice 1 (3 points)</h3>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">1,5</span>
+    Discipline (<span class="cp">codeDis</span>, libDis, tarif)<br>
+    Coach (<span class="cp">idCoach</span>, nomCoach, telCoach, <span class="ce">codeDis</span>)<br>
+    Membre (<span class="cp">idMem</span>, nomMem, prenomMem, dateNais, ville)<br>
+    Abonnement (<span class="cp ce">idMem</span>, <span class="cp ce">codeDis</span>, <span class="cp">dateDeb</span>, nbMois)<br>
+    Seance (<span class="cp">idSea</span>, dateSea, heureDeb, salle, <span class="ce">idCoach</span>)<br>
+    Presence (<span class="cp ce">idMem</span>, <span class="cp ce">idSea</span>)<br>
+    0,25 par table correcte (champs, clé primaire soulignée, clés étrangères suivies de #).
+  </div>
+  <p><b>2)</b></p>
+  <div class="rep"><span class="note">1,5</span>
+    <table class="bd">
+      <tr><th>Proposition</th><th>Vrai</th><th>Faux</th><th>Justification</th></tr>
+      <tr><td>Un coach peut encadrer plusieurs disciplines.</td><td></td><td>X</td><td>Coach a un seul <code>codeDis#</code>.</td></tr>
+      <tr><td>Un membre peut s'abonner plusieurs fois à la même discipline, à des dates différentes.</td><td>X</td><td></td><td>Clé de Abonnement : (idMem, codeDis, dateDeb).</td></tr>
+      <tr><td>Une séance est animée par un seul coach.</td><td>X</td><td></td><td>Seance a un seul <code>idCoach#</code>.</td></tr>
+      <tr><td>Un membre peut être présent deux fois à la même séance.</td><td></td><td>X</td><td>Clé de Presence : (idMem, idSea).</td></tr>
+      <tr><td>Deux disciplines peuvent avoir le même libellé.</td><td></td><td>X</td><td><code>libDis</code> est unique.</td></tr>
+      <tr><td>Une séance peut exister sans membre présent.</td><td>X</td><td></td><td>Rien n'oblige une ligne dans Presence.</td></tr>
+    </table>
+    0,25 par ligne (la justification n'est pas demandée).
+  </div>
+
+  <h3 class="partie">Exercice 2 (2 points)</h3>
+  <p><b>1) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    <table class="bd"><tr><th>libDis</th><th>COUNT(*)</th></tr><tr><td>Fitness</td><td>3</td></tr><tr><td>Karaté</td><td>1</td></tr><tr><td>Natation</td><td>2</td></tr></table>
+    Le nombre d'abonnements de chaque discipline abonnée (Yoga et Boxe n'apparaissent pas : aucun abonnement). L'ordre des lignes n'est pas noté.
+  </div>
+  <p><b>1) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    <table class="bd"><tr><th>idMem</th></tr><tr><td>M0001</td></tr><tr><td>M0003</td></tr></table>
+    M0002 (12 mois) est exclu : son abonnement commence en 2025.
+  </div>
+  <p><b>2) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>Ajouter à la table « Membre » un champ « email » de type chaîne de 50 caractères au plus, dont les valeurs doivent être uniques.</div>
+  <p><b>2) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>Ajouter une contrainte de domaine (CHECK) sur le champ « nbMois » de la table « Abonnement » : sa valeur doit être comprise entre 1 et 12.</div>
+
+  <h3 class="partie">Exercice 3 (5,5 points)</h3>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">1</span>
+<pre class="code">CREATE TABLE Presence (
+  idMem CHAR(5),
+  idSea INT,
+  PRIMARY KEY (idMem, idSea),
+  FOREIGN KEY (idMem) REFERENCES Membre (idMem),
+  FOREIGN KEY (idSea) REFERENCES Seance (idSea)
+) ;</pre>
+    Champs et types 0,25 · clé primaire composée 0,25 · deux clés étrangères 0,5. Les types doivent être ceux des clés référencées (chaîne de 5 caractères, entier).
+  </div>
+  <p><b>2)</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT codeDis, libDis, tarif
+FROM Discipline
+WHERE tarif BETWEEN 40 AND 80
+ORDER BY tarif DESC ;</pre>
+    Condition 0,25 · tri décroissant 0,25.
+  </div>
+  <p><b>3)</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT idMem, nomMem, prenomMem
+FROM Membre
+WHERE YEAR(dateNais) = 2008 AND ville = 'Sousse' ;</pre>
+    <code>YEAR</code> 0,25 · ville 0,25. <code>dateNais BETWEEN '2008-01-01' AND '2008-12-31'</code> est aussi juste.
+  </div>
+  <p><b>4)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+<pre class="code">SELECT dateSea, heureDeb, salle
+FROM Seance S, Coach C
+WHERE S.idCoach = C.idCoach AND nomCoach = 'Kamel Jaziri' ;</pre>
+    Tables 0,25 · jointure 0,25 · condition sur le nom 0,25.
+  </div>
+  <p><b>5)</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">UPDATE Discipline
+SET tarif = tarif * 1.1
+WHERE libDis = 'Natation' ;</pre>
+    <code>SET tarif = tarif * 1.1</code> (ou <code>tarif + tarif * 10 / 100</code>) 0,25 · condition 0,25. Écrire <code>SET tarif = 77</code> ne vaut rien : la requête doit marcher quel que soit le tarif.
+  </div>
+  <p><b>6)</b></p>
+  <div class="rep"><span class="note">1</span>
+<pre class="code">SELECT S.idSea, dateSea, COUNT(*)
+FROM Seance S, Presence P
+WHERE S.idSea = P.idSea
+GROUP BY S.idSea, dateSea
+HAVING COUNT(*) &gt;= 3 ;</pre>
+    Jointure 0,25 · <code>COUNT</code> 0,25 · <code>GROUP BY</code> 0,25 · <code>HAVING</code> (et non <code>WHERE</code>) 0,25.
+  </div>
+  <p><b>7)</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT idMem, nomMem, prenomMem
+FROM Membre
+WHERE idMem NOT IN (SELECT idMem FROM Abonnement) ;</pre>
+    <code>NOT IN</code> 0,25 · sous-requête 0,25.
+  </div>
+  <p><b>8)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+<pre class="code">SELECT libDis, tarif
+FROM Discipline
+WHERE tarif = (SELECT MAX(tarif) FROM Discipline) ;</pre>
+    Sous-requête avec <code>MAX</code> 0,5 · comparaison 0,25. <code>ORDER BY tarif DESC LIMIT 1</code> n'est pas dans l'annexe et ne donne qu'une discipline en cas d'égalité : 0.
+  </div>
+
+  <h3 class="partie">Exercice 4 (1,5 point)</h3>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">0,5</span>La table « Coach » contient une seule clé étrangère <code>codeDis#</code> : chaque coach (chaque valeur de la clé primaire <code>idCoach</code>) est donc lié à une seule discipline. On ne peut pas enregistrer un coach avec plusieurs disciplines.</div>
+  <p><b>2)</b></p>
+  <div class="rep"><span class="note">1</span>
+    Coach (<span class="cp">idCoach</span>, nomCoach, telCoach)<br>
+    Encadrer (<span class="cp ce">idCoach</span>, <span class="cp ce">codeDis</span>, anneeDip)<br>
+    R1 et R2 donnent une association plusieurs-à-plusieurs : table d'association à clé primaire composée ; R3 place <code>anneeDip</code> dans cette table.<br>
+    Coach sans <code>codeDis#</code> 0,25 · Encadrer avec clé composée 0,5 · <code>anneeDip</code> dans Encadrer 0,25.
+  </div>
+
+  <h2 class="exo">Partie B — Programmation web <span class="pts-exo">(8 points)</span></h2>
+
+  <h3 class="partie">Exercice 1 (2,5 points)</h3>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">1,5</span>
+    <table class="bd">
+      <tr><th>Rôle</th><th>N° ligne</th></tr>
+      <tr><td>Encodage des caractères</td><td>4</td></tr>
+      <tr><td>Feuille de style externe</td><td>6</td></tr>
+      <tr><td>Fonction exécutée au chargement de la page</td><td>9</td></tr>
+      <tr><td>Regrouper des éléments du formulaire</td><td>12</td></tr>
+      <tr><td>Liste déroulante</td><td>17</td></tr>
+      <tr><td>Conteneur en ligne</td><td>26</td></tr>
+    </table>
+    0,25 par ligne.
+  </div>
+  <p><b>2)</b></p>
+  <div class="rep"><span class="note">0,5</span>a. associer le libellé à l'élément de formulaire dont l'identifiant est « nom ». &nbsp;·&nbsp; b. dès que la valeur de la liste change.</div>
+  <p><b>3)</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">&lt;input type="number" id="mois" name="mois" min="1" max="12" oninput="calculer()"&gt;&lt;br&gt;</pre>
+    <code>type="number"</code> avec <code>min</code> et <code>max</code> 0,25 · <code>id</code>, <code>name</code> et <code>oninput="calculer()"</code> 0,25.
+  </div>
+
+  <h3 class="partie">Exercice 2 (2 points)</h3>
+  <div class="rep"><span class="note">2</span>
+<pre class="code">h1 { color: darkgreen; text-align: center; text-transform: uppercase; }
+fieldset { border: 2px solid green; border-radius: 8px; width: 420px; }
+.lib { display: inline-block; width: 150px; font-weight: bold; }</pre>
+    h1 : 0,5 · fieldset : 0,75 · .lib : 0,75 (sélecteur <code>.lib</code> et non <code>#lib</code>, car « lib » est une classe ; bordure <code>solid</code> et non <code>dashed</code>).
+  </div>
+
+  <h3 class="partie">Exercice 3 (3,5 points)</h3>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">1</span>
+    F (elle est appelée par <code>onload</code>, au chargement) · V · V (<code>onsubmit="return verif()"</code>) · F (elle retourne le tarif, valeur de l'option).
+  </div>
+  <p><b>2)</b></p>
+  <div class="rep"><span class="note">1,25</span>
+<pre class="code">function calculer() {
+  let tarif = Number(document.getElementById("dis").value);
+  let n = Number(document.getElementById("mois").value);
+  let m = tarif * n;
+  if (n &gt;= 6) {
+    m = m * 90 / 100;
+  }
+  document.getElementById("montant").innerHTML = m;
+}</pre>
+    tarif 0,25 · n 0,25 · condition 0,25 · réduction 0,25 · affichage avec <code>innerHTML</code> 0,25. Vérifié : Natation, 6 mois → 378 ; Fitness, 6 mois → 243 ; Natation, 5 mois → 350.
+  </div>
+  <p><b>3)</b></p>
+  <div class="rep"><span class="note">1,25</span>
+<pre class="code">function verif() {
+  let nom = document.getElementById("nom").value;
+  let ok = nom.length &gt; 0;
+  let i = 0;
+  while (ok &amp;&amp; i &lt; nom.length) {
+    let c = nom.charAt(i).toUpperCase();
+    if (!((c &gt;= "A" &amp;&amp; c &lt;= "Z") || c == " ")) {
+      ok = false;
+    }
+    i = i + 1;
+  }
+  if (!ok) {
+    alert("Le nom doit contenir seulement des lettres et des espaces.");
+    return false;
+  }
+  if (document.getElementById("dis").selectedIndex == 0) {
+    alert("Il faut choisir une discipline.");
+    return false;
+  }
+  if (!document.getElementById("regl").checked) {
+    alert("Il faut accepter le règlement du club.");
+    return false;
+  }
+  return true;
+}</pre>
+    Nom non vide et parcours caractère par caractère 0,5 · discipline (<code>selectedIndex == 0</code> ou <code>value == "0"</code>) 0,25 · case cochée (<code>.checked</code>) 0,25 · <code>alert</code> + <code>return false</code> / <code>return true</code> 0,25. Testé sur « Ali Ben Salah » (accepté), « Ali2 » et le nom vide (refusés).
+  </div>
+
+  <h3 class="partie">Barème</h3>
+  <table class="bareme">
+    <tr><th>Partie A</th><th>Ex 1</th><th>Ex 2</th><th>Ex 3</th><th>Ex 4</th><th>Partie B</th><th>HTML</th><th>CSS</th><th>JS</th><th>Total</th></tr>
+    <tr><td>12</td><td>3</td><td>2</td><td>5,5</td><td>1,5</td><td>8</td><td>2,5</td><td>2</td><td>3,5</td><td><b>20</b></td></tr>
+  </table>
+  <div class="hp"><b>Pièges fréquents.</b> Oublier la jointure (A.3.4 et A.3.6) ; mettre <code>COUNT(*) &gt;= 3</code> dans le <code>WHERE</code> ; écrire <code>LIMIT 1</code> au lieu de la sous-requête <code>MAX</code> ; dans <code>CREATE TABLE</code>, oublier la clé composée ; en CSS, <code>#lib</code> pour une classe ; en JavaScript, oublier <code>Number()</code> (la valeur d'un champ est une chaîne) ou oublier <code>return false</code> (le formulaire part quand même).</div>
+</main>
+
+<footer class="pied">Modèle : Bac 2025 principale et Bac 2026 contrôle, STI, sans PHP · Vérification : requêtes sur SQLite (<code>YEAR</code> remplacé par <code>strftime</code>), page ouverte dans Edge, JavaScript testé sous Node · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

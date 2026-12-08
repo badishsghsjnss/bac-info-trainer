@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devoir STI 2 h — sujet</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  p:has(+ .rep) { break-after: avoid; }   /* le numéro de question reste avec sa réponse */
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  .ligne { border-bottom: 1px dotted #777; height: 19px; margin: 0 0 2px; }   /* zone de réponse sur le sujet (STI) : répéter la div */
+  td.vide { min-width: 50px; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">DEVOIR DE SYNTHÈSE — STI (ENTRAÎNEMENT)</td></tr>
+  <tr><td>Épreuve : <b>Systèmes et technologies de l'informatique</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Durée : <b>2 h</b> &nbsp;·&nbsp; Total : <b>20 points</b></td></tr>
+  <tr><td colspan="3">Le candidat répond <b>sur le sujet</b>. L'énoncé de la base de données et les figures sont aux pages 6 et 7. Partie A : base de données (12 points) · Partie B : programmation web, HTML / CSS / JavaScript (8 points).</td></tr>
+</table>
+<div class="mention">Devoir inédit d'entraînement, rédigé sur le modèle des sujets officiels — ce n'est pas un sujet officiel.</div>
+
+<main>
+  <h2 class="exo">Partie A — Gestion de la base de données <span class="pts-exo">(12 points)</span></h2>
+  <p>En se référant à la représentation graphique de la base de données « Gestion_Club » et au tableau de description des champs (page 6), répondre aux questions des exercices suivants.</p>
+
+  <h3 class="partie">Exercice 1 : Interprétation de la base de données <span class="pts-exo">(3 points)</span></h3>
+  <ol class="q">
+    <li>Donner la représentation textuelle de la base de données « Gestion_Club » en précisant pour chaque table son nom, ses champs, sa clé primaire et sa (ses) clé(s) étrangère(s). <span class="pts">(1,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Compléter le tableau ci-dessous en mettant une croix (X) dans la colonne « Vrai » si la proposition est vérifiée par la structure de la base, ou dans la colonne « Faux » dans le cas contraire. <span class="pts">(1,5 pt)</span>
+      <table class="bd">
+        <tr><th>Proposition</th><th>Vrai</th><th>Faux</th></tr>
+        <tr><td>Un coach peut encadrer plusieurs disciplines.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Un membre peut s'abonner plusieurs fois à la même discipline, à des dates différentes.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Une séance est animée par un seul coach.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Un membre peut être enregistré deux fois comme présent à la même séance.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Deux disciplines peuvent avoir le même libellé.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Une séance peut exister sans qu'aucun membre n'y soit présent.</td><td class="vide"></td><td class="vide"></td></tr>
+      </table>
+    </li>
+  </ol>
+
+  <h3 class="partie">Exercice 2 : Interprétation des requêtes <span class="pts-exo">(2 points)</span></h3>
+  <p>On donne ci-dessous un extrait des tables « Discipline » et « Abonnement ».</p>
+  <div style="display:flex;gap:18px;justify-content:center;align-items:flex-start">
+    <table class="bd">
+      <caption><b>Discipline</b></caption>
+      <tr><th>codeDis</th><th>libDis</th><th>tarif</th></tr>
+      <tr><td>D01</td><td>Fitness</td><td>45</td></tr>
+      <tr><td>D02</td><td>Natation</td><td>70</td></tr>
+      <tr><td>D03</td><td>Karaté</td><td>55</td></tr>
+      <tr><td>D04</td><td>Yoga</td><td>40</td></tr>
+      <tr><td>D05</td><td>Boxe</td><td>85</td></tr>
+    </table>
+    <table class="bd">
+      <caption><b>Abonnement</b></caption>
+      <tr><th>idMem</th><th>codeDis</th><th>dateDeb</th><th>nbMois</th></tr>
+      <tr><td>M0001</td><td>D01</td><td>2026-01-05</td><td>6</td></tr>
+      <tr><td>M0001</td><td>D02</td><td>2026-02-01</td><td>3</td></tr>
+      <tr><td>M0002</td><td>D01</td><td>2025-09-01</td><td>12</td></tr>
+      <tr><td>M0003</td><td>D03</td><td>2026-03-10</td><td>6</td></tr>
+      <tr><td>M0002</td><td>D02</td><td>2026-01-15</td><td>1</td></tr>
+      <tr><td>M0001</td><td>D01</td><td>2026-07-05</td><td>1</td></tr>
+    </table>
+  </div>
+  <ol class="q">
+    <li>Donner le résultat de l'exécution de chacune des requêtes suivantes sur cet extrait.
+      <ol class="sq">
+        <li><pre class="code">SELECT libDis, COUNT(*)
+FROM Discipline D, Abonnement A
+WHERE D.codeDis = A.codeDis
+GROUP BY libDis ;</pre><span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+        <li><pre class="code">SELECT idMem
+FROM Abonnement
+WHERE nbMois &gt;= 6 AND YEAR(dateDeb) = 2026 ;</pre><span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div></li>
+      </ol>
+    </li>
+    <li>Donner le rôle de chacune des requêtes suivantes.
+      <ol class="sq">
+        <li><code>ALTER TABLE Membre ADD email VARCHAR(50) UNIQUE ;</code> <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div></li>
+        <li><code>ALTER TABLE Abonnement ADD CHECK (nbMois BETWEEN 1 AND 12) ;</code> <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div></li>
+      </ol>
+    </li>
+  </ol>
+
+  <h3 class="partie">Exercice 3 : Manipulation de la structure et des données <span class="pts-exo">(5,5 points)</span></h3>
+  <p>Écrire en SQL les requêtes permettant de :</p>
+  <ol class="q">
+    <li>Créer la table « Presence », sachant que les tables « Membre » et « Seance » existent déjà. <span class="pts">(1 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Afficher les disciplines dont le tarif mensuel est compris entre 40 et 80 dinars, de la plus chère à la moins chère. On affichera les champs « codeDis », « libDis » et « tarif ». <span class="pts">(0,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Afficher les membres nés en 2008 et habitant à Sousse. On affichera les champs « idMem », « nomMem » et « prenomMem ». <span class="pts">(0,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Afficher les séances animées par le coach « Kamel Jaziri ». On affichera les champs « dateSea », « heureDeb » et « salle ». <span class="pts">(0,75 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Augmenter de 10 % le tarif de la discipline de libellé « Natation ». <span class="pts">(0,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div></li>
+    <li>Afficher, pour chaque séance ayant au moins 3 membres présents, les champs « idSea » et « dateSea » ainsi que le nombre de membres présents. <span class="pts">(1 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Afficher les membres qui n'ont aucun abonnement. On affichera les champs « idMem », « nomMem » et « prenomMem ». <span class="pts">(0,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+    <li>Afficher la (ou les) discipline(s) ayant le tarif le plus élevé. On affichera les champs « libDis » et « tarif ». <span class="pts">(0,75 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+  </ol>
+
+  <h3 class="partie">Exercice 4 : Extension de la base de données <span class="pts-exo">(1,5 point)</span></h3>
+  <p>Le club recrute des coachs polyvalents. On veut respecter les règles de gestion suivantes :</p>
+  <ul>
+    <li>R1 : un coach peut encadrer plusieurs disciplines ;</li>
+    <li>R2 : une discipline peut être encadrée par plusieurs coachs ;</li>
+    <li>R3 : pour chaque coach et chaque discipline qu'il encadre, on mémorise l'année d'obtention de son diplôme dans cette discipline.</li>
+  </ul>
+  <ol class="q">
+    <li>Expliquer pourquoi la structure actuelle de la table « Coach » ne permet pas de respecter la règle R1. <span class="pts">(0,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div></li>
+    <li>Proposer la nouvelle représentation textuelle de la table « Coach » et de toute nouvelle table nécessaire, en indiquant les clés primaires et étrangères. <span class="pts">(1 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+  </ol>
+
+  <h2 class="exo">Partie B — Programmation web <span class="pts-exo">(8 points)</span></h2>
+  <p>La page « inscription.html », dont l'aperçu est donné dans la figure « Fig.1 » et le code dans la figure « Fig.2 » (page 7), permet à un nouveau membre de choisir une discipline et une durée d'abonnement. Le montant à payer s'affiche automatiquement : <b>tarif mensuel × nombre de mois</b>, avec une <b>réduction de 10 %</b> si le nombre de mois est supérieur ou égal à 6. Le tarif de chaque discipline est la valeur (<code>value</code>) de son option dans la liste.</p>
+
+  <h3 class="partie">Exercice 1 : Analyse et complétion du code HTML <span class="pts-exo">(2,5 points)</span></h3>
+  <ol class="q">
+    <li>Indiquer devant chaque rôle le numéro de la ligne du code HTML (Fig.2) qui lui correspond. <span class="pts">(1,5 pt)</span>
+      <table class="bd">
+        <tr><th>Rôle</th><th>N° ligne</th></tr>
+        <tr><td>Spécifier l'encodage des caractères de la page.</td><td class="vide"></td></tr>
+        <tr><td>Lier une feuille de style CSS externe à la page.</td><td class="vide"></td></tr>
+        <tr><td>Exécuter une fonction JavaScript dès que la page est complètement chargée.</td><td class="vide"></td></tr>
+        <tr><td>Regrouper des éléments du formulaire.</td><td class="vide"></td></tr>
+        <tr><td>Créer une liste déroulante.</td><td class="vide"></td></tr>
+        <tr><td>Créer un conteneur en ligne permettant d'afficher un contenu.</td><td class="vide"></td></tr>
+      </table>
+    </li>
+    <li>Pour chaque affirmation, mettre une croix (X) dans la case de la proposition correcte. Toute réponse comportant plus d'une croix est considérée erronée.
+      <ol class="sq">
+        <li>L'attribut <code>for</code> de la balise <code>&lt;label&gt;</code> (ligne 14) permet de : <span class="pts">(0,25 pt)</span><br>
+          ☐ spécifier le nom de la donnée envoyée au serveur<br>
+          ☐ associer le libellé à l'élément de formulaire dont l'identifiant est « nom »<br>
+          ☐ indiquer la page vers laquelle le formulaire est envoyé</li>
+        <li>L'événement <code>oninput</code> de la liste (ligne 17) se déclenche : <span class="pts">(0,25 pt)</span><br>
+          ☐ lorsque la liste perd le focus<br>
+          ☐ lorsque le pointeur de la souris survole la liste<br>
+          ☐ dès que la valeur de la liste change</li>
+      </ol>
+    </li>
+    <li>Écrire le code HTML de la ligne 24 qui crée la zone de saisie du nombre de mois, d'identifiant et de nom « mois », n'acceptant que des valeurs numériques entières de 1 à 12, et qui appelle la fonction <code>calculer()</code> dès que sa valeur change. <span class="pts">(0,5 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div></li>
+  </ol>
+
+  <h3 class="partie">Exercice 2 : Mise en forme CSS <span class="pts-exo">(2 points)</span></h3>
+  <p>En se basant sur la figure « Fig.1 », écrire le contenu du fichier « style.css » en utilisant les instructions de la liste suivante (toutes ne sont pas utiles) :</p>
+  <p style="text-align:center;font-size:9.5pt"><code>color : darkgreen</code> | <code>text-align : center</code> | <code>font-style : italic</code> | <code>text-transform : uppercase</code> | <code>border : 2px solid green</code> | <code>border : 2px dashed green</code> | <code>border-radius : 8px</code> | <code>width : 420px</code> | <code>display : inline-block</code> | <code>display : block</code> | <code>width : 150px</code> | <code>font-weight : bold</code> | <code>h1</code> | <code>#lib</code> | <code>.lib</code> | <code>fieldset</code></p>
+  <table class="bd" style="width:100%">
+    <tr><th style="width:52%">Mise en forme</th><th>Code CSS</th></tr>
+    <tr><td>Le titre de la page : texte vert foncé, centré et écrit en majuscules. <span class="pts" style="position:static">(0,5 pt)</span></td><td class="vide" style="height:62px"></td></tr>
+    <tr><td>Le cadre du formulaire : bordure continue verte de 2 pixels, coins arrondis de rayon 8 pixels, largeur de 420 pixels. <span class="pts" style="position:static">(0,75 pt)</span></td><td class="vide" style="height:62px"></td></tr>
+    <tr><td>Les libellés de classe « lib » : affichage bloc en ligne, largeur de 150 pixels, caractères gras. <span class="pts" style="position:static">(0,75 pt)</span></td><td class="vide" style="height:62px"></td></tr>
+  </table>
+
+  <h3 class="partie">Exercice 3 : JavaScript <span class="pts-exo">(3,5 points)</span></h3>
+  <p>Le fichier « club.js » contient la fonction suivante :</p>
+<pre class="code">function init() {
+  document.getElementById(&quot;mois&quot;).value = 1;
+  document.getElementById(&quot;montant&quot;).innerHTML = 0;
+}</pre>
+  <ol class="q">
+    <li>Répondre par V (vrai) ou F (faux). Une case vide ou contenant autre chose que V ou F est considérée erronée. <span class="pts">(1 pt)</span>
+      <table class="bd">
+        <tr><th>Affirmation</th><th>V / F</th></tr>
+        <tr><td>La fonction <code>init()</code> est exécutée à chaque clic sur le bouton « Valider ».</td><td class="vide"></td></tr>
+        <tr><td>L'instruction <code>document.getElementById("montant").innerHTML = 0;</code> affiche 0 dans l'élément de la ligne 26.</td><td class="vide"></td></tr>
+        <tr><td>Si la fonction <code>verif()</code> retourne <code>false</code>, les données du formulaire ne sont pas envoyées.</td><td class="vide"></td></tr>
+        <tr><td><code>Number(document.getElementById("dis").value)</code> retourne le libellé de la discipline choisie.</td><td class="vide"></td></tr>
+      </table>
+    </li>
+    <li>Compléter la fonction <code>calculer()</code> qui calcule et affiche le montant à payer (Fig.1 : 6 mois de natation à 70 DT → 378 DT). <span class="pts">(1,25 pt)</span>
+<pre class="code">function calculer() {
+  let tarif = ………………………………………………………………… ;
+  let n = ……………………………………………………………………… ;
+  let m = tarif * n;
+  if ( ………………………………… ) {
+    ………………………………………………………………
+  }
+  ……………………………………………………………………………………………… = m;
+}</pre>
+    </li>
+    <li>Écrire la fonction <code>verif()</code> appelée à la ligne 11. Elle vérifie que : le nom n'est pas vide et ne contient que des lettres et des espaces ; une discipline est choisie ; la case « J'accepte le règlement du club » est cochée. Pour chaque erreur, elle affiche un message avec <code>alert()</code> et empêche l'envoi du formulaire. <span class="pts">(1,25 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+  </ol>
+
+  <div class="saut-page"></div>
+  <table class="entete"><tr><td class="gros">Énoncé de la base de données « Gestion_Club »</td></tr></table>
+  <p>Un club de sport propose plusieurs disciplines (fitness, natation, karaté…), chacune avec un tarif mensuel. Chaque coach encadre une discipline et anime des séances. Les membres s'abonnent à une ou plusieurs disciplines pour un nombre de mois donné ; à chaque séance, on enregistre les membres présents.</p>
+  <figure><svg viewBox="0 0 730 305" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="12">
+<rect x="25" y="10" width="130" height="122" fill="#fff" stroke="#111"/>
+<rect x="25" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="90.0" y="25" text-anchor="middle" font-weight="bold">Membre</text>
+<text x="35" y="46" text-decoration="underline">idMem</text>
+<text x="35" y="66">nomMem</text>
+<text x="35" y="86">prenomMem</text>
+<text x="35" y="106">dateNais</text>
+<text x="35" y="126">ville</text>
+<rect x="205" y="10" width="130" height="102" fill="#fff" stroke="#111"/>
+<rect x="205" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="270.0" y="25" text-anchor="middle" font-weight="bold">Abonnement</text>
+<text x="215" y="46" text-decoration="underline">idMem#</text>
+<text x="215" y="66" text-decoration="underline">codeDis#</text>
+<text x="215" y="86" text-decoration="underline">dateDeb</text>
+<text x="215" y="106">nbMois</text>
+<rect x="390" y="10" width="130" height="82" fill="#fff" stroke="#111"/>
+<rect x="390" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="455.0" y="25" text-anchor="middle" font-weight="bold">Discipline</text>
+<text x="400" y="46" text-decoration="underline">codeDis</text>
+<text x="400" y="66">libDis</text>
+<text x="400" y="86">tarif</text>
+<rect x="570" y="10" width="130" height="102" fill="#fff" stroke="#111"/>
+<rect x="570" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="635.0" y="25" text-anchor="middle" font-weight="bold">Coach</text>
+<text x="580" y="46" text-decoration="underline">idCoach</text>
+<text x="580" y="66">nomCoach</text>
+<text x="580" y="86">telCoach</text>
+<text x="580" y="106">codeDis#</text>
+<rect x="205" y="175" width="130" height="62" fill="#fff" stroke="#111"/>
+<rect x="205" y="175" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="270.0" y="190" text-anchor="middle" font-weight="bold">Presence</text>
+<text x="215" y="211" text-decoration="underline">idMem#</text>
+<text x="215" y="231" text-decoration="underline">idSea#</text>
+<rect x="570" y="175" width="130" height="122" fill="#fff" stroke="#111"/>
+<rect x="570" y="175" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="635.0" y="190" text-anchor="middle" font-weight="bold">Seance</text>
+<text x="580" y="211" text-decoration="underline">idSea</text>
+<text x="580" y="231">dateSea</text>
+<text x="580" y="251">heureDeb</text>
+<text x="580" y="271">salle</text>
+<text x="580" y="291">idCoach#</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="155,42 205,42"/>
+<text x="159" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="193" y="37" fill="#2f6fb3" font-weight="bold">∞</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="335,62 362,62 362,42 390,42"/>
+<text x="339" y="57" fill="#2f6fb3" font-weight="bold">∞</text>
+<text x="379" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="520,42 545,42 545,102 570,102"/>
+<text x="524" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="557" y="97" fill="#2f6fb3" font-weight="bold">∞</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="700,42 715,42 715,287 700,287"/>
+<text x="703" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="703" y="282" fill="#2f6fb3" font-weight="bold">∞</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="570,207 450,207 450,227 335,227"/>
+<text x="557" y="202" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="339" y="222" fill="#2f6fb3" font-weight="bold">∞</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="25,42 12,42 12,207 205,207"/>
+<text x="14" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="193" y="202" fill="#2f6fb3" font-weight="bold">∞</text>
+</svg><figcaption>Représentation graphique de la base « Gestion_Club »</figcaption></figure>
+  <table class="bd" style="margin:4px auto;font-size:9.5pt">
+    <tr><th>Champ</th><th>Description</th><th>Type et propriété(s)</th></tr>
+    <tr><td>codeDis</td><td>Code d'une discipline</td><td>Chaîne de 3 caractères</td></tr>
+    <tr><td>libDis</td><td>Libellé d'une discipline</td><td>Chaîne de 30 caractères et unique</td></tr>
+    <tr><td>tarif</td><td>Tarif mensuel d'une discipline (en dinars)</td><td>Réel strictement positif</td></tr>
+    <tr><td>idCoach</td><td>Identifiant d'un coach</td><td>Chaîne de 4 caractères</td></tr>
+    <tr><td>nomCoach</td><td>Nom et prénom d'un coach</td><td>Chaîne de 40 caractères</td></tr>
+    <tr><td>telCoach</td><td>Téléphone d'un coach</td><td>Chaîne de 8 caractères et unique</td></tr>
+    <tr><td>idMem</td><td>Identifiant d'un membre</td><td>Chaîne de 5 caractères</td></tr>
+    <tr><td>nomMem, prenomMem</td><td>Nom et prénom d'un membre</td><td>Chaîne de 30 caractères</td></tr>
+    <tr><td>dateNais</td><td>Date de naissance d'un membre</td><td>Date</td></tr>
+    <tr><td>ville</td><td>Ville d'un membre</td><td>Chaîne de 30 caractères</td></tr>
+    <tr><td>dateDeb</td><td>Date de début d'un abonnement</td><td>Date</td></tr>
+    <tr><td>nbMois</td><td>Durée d'un abonnement en mois</td><td>Entier compris entre 1 et 12</td></tr>
+    <tr><td>idSea</td><td>Identifiant d'une séance</td><td>Entier auto-incrémenté</td></tr>
+    <tr><td>dateSea, heureDeb</td><td>Date et heure de début d'une séance</td><td>Date ; Temps</td></tr>
+    <tr><td>salle</td><td>Salle d'une séance</td><td>Chaîne de 10 caractères</td></tr>
+  </table>
+
+  <div class="saut-page"></div>
+  <table class="entete"><tr><td class="gros">Partie B — Figures</td></tr></table>
+  <figure><img src="img/apercu.png" style="width:56%;border:1px solid #999"><figcaption>Fig.1 — Aperçu de la page « inscription.html » (exemple de saisie)</figcaption></figure>
+  <p style="margin:4px 0 2px"><b>Fig.2 — Code de la page « inscription.html »</b></p>
+<pre class="code" style="font-size:8.6pt;line-height:1.3"> 1  &lt;!DOCTYPE html&gt;
+ 2  &lt;html lang=&quot;fr&quot;&gt;
+ 3  &lt;head&gt;
+ 4    &lt;meta charset=&quot;UTF-8&quot;&gt;
+ 5    &lt;title&gt;Inscription&lt;/title&gt;
+ 6    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+ 7    &lt;script src=&quot;club.js&quot;&gt;&lt;/script&gt;
+ 8  &lt;/head&gt;
+ 9  &lt;body onload=&quot;init()&quot;&gt;
+10    &lt;h1&gt;Club Atlas Sport&lt;/h1&gt;
+11    &lt;form action=&quot;merci.html&quot; method=&quot;get&quot; onsubmit=&quot;return verif()&quot;&gt;
+12      &lt;fieldset&gt;
+13        &lt;legend&gt;Nouvel abonnement&lt;/legend&gt;
+14        &lt;label class=&quot;lib&quot; for=&quot;nom&quot;&gt;Nom et prénom :&lt;/label&gt;
+15        &lt;input type=&quot;text&quot; id=&quot;nom&quot; name=&quot;nom&quot;&gt;&lt;br&gt;
+16        &lt;label class=&quot;lib&quot; for=&quot;dis&quot;&gt;Discipline :&lt;/label&gt;
+17        &lt;select id=&quot;dis&quot; name=&quot;dis&quot; oninput=&quot;calculer()&quot;&gt;
+18          &lt;option value=&quot;0&quot;&gt;-- Choisir --&lt;/option&gt;
+19          &lt;option value=&quot;45&quot;&gt;Fitness&lt;/option&gt;
+20          &lt;option value=&quot;70&quot;&gt;Natation&lt;/option&gt;
+21          &lt;option value=&quot;55&quot;&gt;Karaté&lt;/option&gt;
+22        &lt;/select&gt;&lt;br&gt;
+23        &lt;label class=&quot;lib&quot; for=&quot;mois&quot;&gt;Nombre de mois :&lt;/label&gt;
+24        ……………………………………………………………………………………………………………………
+25        &lt;label class=&quot;lib&quot;&gt;Montant à payer :&lt;/label&gt;
+26        &lt;span id=&quot;montant&quot;&gt;0&lt;/span&gt; DT&lt;br&gt;
+27        &lt;input type=&quot;checkbox&quot; id=&quot;regl&quot; name=&quot;regl&quot;&gt; J&#x27;accepte le règlement du club&lt;br&gt;
+28        &lt;input type=&quot;submit&quot; value=&quot;Valider&quot;&gt; &lt;input type=&quot;reset&quot; value=&quot;Annuler&quot;&gt;
+29      &lt;/fieldset&gt;
+30    &lt;/form&gt;
+31  &lt;/body&gt;
+32  &lt;/html&gt;</pre>
+</main>
+
+<footer class="pied">Modèle : Bac 2025 principale et Bac 2026 contrôle, STI (Partie A : exercices 1 à 4 ; Partie B : HTML, CSS, JavaScript), sans la partie PHP · Cours : Taki — Gestion de données, Développement web, annexes HTML5 / CSS3 / JS / SQL · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="club.js"></script>
+</head>
+<body onload="init()">
+  <h1>Club Atlas Sport</h1>
+  <form action="merci.html" method="get" onsubmit="return verif()">
+    <fieldset>
+      <legend>Nouvel abonnement</legend>
+      <label class="lib" for="nom">Nom et prénom :</label>
+      <input type="text" id="nom" name="nom"><br>
+      <label class="lib" for="dis">Discipline :</label>
+      <select id="dis" name="dis" oninput="calculer()">
+        <option value="0">-- Choisir --</option>
+        <option value="45">Fitness</option>
+        <option value="70">Natation</option>
+        <option value="55">Karaté</option>
+      </select><br>
+      <label class="lib" for="mois">Nombre de mois :</label>
+      <input type="number" id="mois" name="mois" min="1" max="12" oninput="calculer()"><br>
+      <label class="lib">Montant à payer :</label>
+      <span id="montant">0</span> DT<br>
+      <input type="checkbox" id="regl" name="regl"> J'accepte le règlement du club<br>
+      <input type="submit" value="Valider"> <input type="reset" value="Annuler">
+    </fieldset>
+  </form>
+</body>
+</html>

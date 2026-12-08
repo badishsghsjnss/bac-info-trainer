@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; }
+h1 { color: darkgreen; text-align: center; text-transform: uppercase; }
+fieldset { border: 2px solid green; border-radius: 8px; width: 420px; }
+.lib { display: inline-block; width: 150px; font-weight: bold; }
+input, select { margin: 4px 0; }
