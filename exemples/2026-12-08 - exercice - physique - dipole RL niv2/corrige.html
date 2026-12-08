@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Corrigé — Dipôle RL (niv. 2)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">CORRIGÉ — EXERCICE D'ENTRAÎNEMENT</td></tr>
+  <tr><td>Épreuve : <b>Sciences physiques</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Bobine et dipôle RL · Niveau 2 · <b>5,5 points</b></td></tr>
+</table>
+<div class="mention">Corrigé rédigé comme une copie de bac : expression littérale → application numérique → unité.</div>
+
+<main>
+  <p><b>1) a.</b></p>
+  <div class="rep"><span class="note">0,25</span>
+    C'est le phénomène d'<b>auto-induction</b> : la bobine s'oppose à la variation du courant qui la traverse, ce qui <b>retarde l'établissement</b> du courant dans le circuit.
+  </div>
+  <p><b>1) b.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    Loi des mailles : $u_B + u_{R_0} = E$, avec $u_B = L\dfrac{di}{dt} + r\,i$ et $u_{R_0} = R_0\, i$ :
+    $$L\dfrac{di}{dt} + (R_0 + r)\, i = E \;\Rightarrow\; \dfrac{di}{dt} + \dfrac{R_0 + r}{L}\, i = \dfrac{E}{L}$$
+    C'est la forme demandée avec $\boxed{\tau = \dfrac{L}{R_0 + r}}$.
+  </div>
+  <p><b>1) c.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $i(t) = I_0\left(1 - e^{-\frac{t}{\tau}}\right) \Rightarrow \dfrac{di}{dt} = \dfrac{I_0}{\tau}\, e^{-\frac{t}{\tau}}$. On remplace dans l'équation :
+    $$\dfrac{I_0}{\tau}\, e^{-\frac{t}{\tau}} + \dfrac{I_0}{\tau}\left(1 - e^{-\frac{t}{\tau}}\right) = \dfrac{I_0}{\tau}$$
+    L'équation est vérifiée pour tout $t$ si $\dfrac{I_0}{\tau} = \dfrac{E}{L}$, soit $I_0 = \dfrac{E\,\tau}{L}$ : $\boxed{I_0 = \dfrac{E}{R_0 + r}}$.
+  </div>
+  <p><b>2) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    Lecture graphique : en régime permanent $\boxed{U_0 = 9{,}6 \text{ V}}$.
+    $U_0 = R_0\, I_0 \Rightarrow I_0 = \dfrac{U_0}{R_0} = \dfrac{9{,}6}{40}$, $\boxed{I_0 = 0{,}24 \text{ A}}$.
+  </div>
+  <p><b>2) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    <b>Méthode de la tangente à l'origine :</b> la tangente $(D)$ coupe l'asymptote $u_{R_0} = U_0$ au point d'abscisse $t = \tau$.
+    (Ou : à $t = \tau$, $u_{R_0} = 0{,}63\, U_0 \approx 6{,}05 \text{ V}$.) On lit $\boxed{\tau = 4 \text{ ms} = 4 \times 10^{-3} \text{ s}}$.
+  </div>
+  <figure><img src="img/figure2_corrige.png" style="width:70%"><figcaption>Détermination de $U_0$ et de $\tau$ ; en vert, l'allure de la courbe de la question 4 (pour comparer).</figcaption></figure>
+  <p><b>2) c.</b></p>
+  <div class="rep"><span class="note">1</span>
+    $I_0 = \dfrac{E}{R_0 + r} \Rightarrow r = \dfrac{E}{I_0} - R_0 = \dfrac{12}{0{,}24} - 40$, $\boxed{r = 10\ \Omega}$.<br>
+    $\tau = \dfrac{L}{R_0 + r} \Rightarrow L = \tau\,(R_0 + r) = 4 \times 10^{-3} \times 50$, $\boxed{L = 0{,}2 \text{ H}}$.
+  </div>
+  <p><b>3) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    En régime permanent $i = I_0$ est constant, donc $\dfrac{di}{dt} = 0$ : $u_B = L\dfrac{di}{dt} + r\,I_0 = r\,I_0 = 10 \times 0{,}24$, $\boxed{u_B = 2{,}4 \text{ V}}$.
+    (Vérification : $E - U_0 = 12 - 9{,}6 = 2{,}4 \text{ V}$.)
+  </div>
+  <p><b>3) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    $E_L = \dfrac{1}{2}\, L\, I_0^2 = \dfrac{1}{2} \times 0{,}2 \times (0{,}24)^2$, $\boxed{E_L = 5{,}76 \times 10^{-3} \text{ J}}$.
+  </div>
+  <p><b>4)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $\tau' = \dfrac{L}{R_0' + r} = \dfrac{0{,}2}{90 + 10} = 2 \times 10^{-3} \text{ s} < \tau = 4 \times 10^{-3} \text{ s}$.
+    La durée d'établissement du courant ($\approx 5\tau$) diminue : le régime permanent est atteint <b>plus rapidement</b>.<br>
+    $I_0' = \dfrac{E}{R_0' + r} = \dfrac{12}{100}$, $\boxed{I_0' = 0{,}12 \text{ A}}$.
+  </div>
+
+  <h3 class="partie">Barème</h3>
+  <table class="bareme">
+    <tr><th>Question</th><th>1.a</th><th>1.b</th><th>1.c</th><th>2.a</th><th>2.b</th><th>2.c</th><th>3.a</th><th>3.b</th><th>4</th><th>Total</th></tr>
+    <tr><td>Points</td><td>0,25</td><td>0,75</td><td>0,75</td><td>0,5</td><td>0,5</td><td>1</td><td>0,5</td><td>0,5</td><td>0,75</td><td><b>5,5</b></td></tr>
+  </table>
+  <div class="hp"><b>Pièges fréquents.</b> Oublier la résistance $r$ de la bobine dans $\tau$ et dans $I_0$ ; lire $\tau$ sur l'axe des tensions ; oublier que $\tau$ s'exprime en secondes dans les calculs ; écrire $E_L$ sans unité.</div>
+</main>
+
+<footer class="pied">Modèle : Bac 2021 principale, Exercice 1 et Bac 2022 principale, Exercice 1 · Cours : Taki — Le dipôle RL ; formulaire : `references/physique/formulaire.md` · Valeurs vérifiées avec Python · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

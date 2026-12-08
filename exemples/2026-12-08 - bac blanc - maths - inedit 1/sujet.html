@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bac blanc n° 1 — Mathématiques</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">BAC BLANC — SUJET D'ENTRAÎNEMENT N° 1</td></tr>
+  <tr><td>Épreuve : <b>Mathématiques</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Durée : <b>3 h</b> &nbsp;·&nbsp; Coefficient : <b>3</b></td></tr>
+  <tr><td colspan="3">Le sujet comporte 3 pages. La page 3 (annexe) est à compléter et à rendre avec la copie.</td></tr>
+</table>
+<div class="mention">Sujet inédit d'entraînement, rédigé sur le modèle des sujets officiels — ce n'est pas un sujet officiel.</div>
+
+<main>
+  <h2 class="exo">Exercice 1 <span class="pts-exo">(5 points)</span></h2>
+  <ol class="q">
+    <li>
+      <ol class="sq">
+        <li>Vérifier que $(1 + i)^2 = 2i$. <span class="pts">(0,25 pt)</span></li>
+        <li>Résoudre dans $\mathbb{C}$ l'équation $(E) : z^2 - (3 + 5i)z - 4 + 7i = 0$. <span class="pts">(0,75 pt)</span></li>
+      </ol>
+    </li>
+    <li>Le plan complexe est muni d'un repère orthonormé direct $(O, \vec{u}, \vec{v})$. On considère les points $A$, $B$ et $C$ d'affixes respectives $z_A = 1 + 2i$, $z_B = 2 + 3i$ et $z_C = 3i$.
+      <ol class="sq">
+        <li>Placer les points $A$, $B$ et $C$ dans la figure 1 de l'annexe. <span class="pts">(0,5 pt)</span></li>
+        <li>Calculer $\dfrac{z_C - z_A}{z_B - z_A}$. En déduire la nature du triangle $ABC$. <span class="pts">(1 pt)</span></li>
+        <li>Déterminer l'affixe $z_D$ du point $D$ tel que $ABDC$ soit un carré. Placer $D$. <span class="pts">(0,75 pt)</span></li>
+        <li>Calculer l'aire du carré $ABDC$. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+    <li>
+      <ol class="sq">
+        <li>Déterminer et construire dans la figure 1 l'ensemble $(\Gamma)$ des points $M$ d'affixe $z$ tels que $|z - 1 - 2i| = \sqrt{2}$, et vérifier que $B$ et $C$ appartiennent à $(\Gamma)$. <span class="pts">(0,75 pt)</span></li>
+        <li>Calculer $AD$ et vérifier que $AD = \sqrt{2}\, AB$. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+  </ol>
+
+  <h2 class="exo">Exercice 2 <span class="pts-exo">(4 points)</span></h2>
+  <p>On considère dans $\mathbb{Z} \times \mathbb{Z}$ l'équation $(E) : 7x - 5y = 3$.</p>
+  <ol class="q">
+    <li>
+      <ol class="sq">
+        <li>Vérifier que le couple $(-1, -2)$ est une solution de $(E)$. <span class="pts">(0,25 pt)</span></li>
+        <li>Résoudre dans $\mathbb{Z} \times \mathbb{Z}$ l'équation $(E)$. <span class="pts">(1 pt)</span></li>
+      </ol>
+    </li>
+    <li>Soit $(x, y)$ une solution de $(E)$ et $d = \mathrm{PGCD}(x, y)$.
+      <ol class="sq">
+        <li>Montrer que $d = 1$ ou $d = 3$. <span class="pts">(0,5 pt)</span></li>
+        <li>Déterminer les solutions $(x, y)$ de $(E)$ pour lesquelles $d = 3$. <span class="pts">(0,75 pt)</span></li>
+      </ol>
+    </li>
+    <li>Un club d'informatique achète $x$ clés USB à $7$ dinars l'unité. Il paie avec $y$ bons d'achat de $5$ dinars chacun et il lui reste alors $3$ dinars à payer en espèces. Il achète moins de $8$ clés.
+      <ol class="sq">
+        <li>Montrer que $(x, y)$ est une solution de $(E)$. <span class="pts">(0,5 pt)</span></li>
+        <li>Déterminer le nombre de clés achetées et le nombre de bons utilisés. <span class="pts">(1 pt)</span></li>
+      </ol>
+    </li>
+  </ol>
+
+  <h2 class="exo">Exercice 3 <span class="pts-exo">(4 points)</span></h2>
+  <p>On considère les matrices $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 1 \\ 3 & 2 & 1 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 1 & -1 \\ 2 & -2 & 0 \\ -4 & 1 & 1 \end{pmatrix}$.</p>
+  <ol class="q">
+    <li>Calculer le déterminant de $A$. En déduire que $A$ est inversible. <span class="pts">(0,75 pt)</span></li>
+    <li>
+      <ol class="sq">
+        <li>Calculer $A \times B$. <span class="pts">(1 pt)</span></li>
+        <li>En déduire la matrice $A^{-1}$, inverse de $A$. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+    <li>Un magasin vend des clés USB, des souris et des câbles. Un client achète une clé, une souris et un câble pour $45$ DT ; un deuxième achète une clé, deux souris et un câble pour $60$ DT ; un troisième achète trois clés, deux souris et un câble pour $100$ DT. On note $x$, $y$ et $z$ les prix respectifs, en dinars, d'une clé, d'une souris et d'un câble.
+      <ol class="sq">
+        <li>Montrer que le problème se traduit par $A \times \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 45 \\ 60 \\ 100 \end{pmatrix}$. <span class="pts">(0,75 pt)</span></li>
+        <li>Déterminer le prix de chaque article. <span class="pts">(1 pt)</span></li>
+      </ol>
+    </li>
+  </ol>
+
+  <h2 class="exo">Exercice 4 <span class="pts-exo">(7 points)</span></h2>
+  <p><b>I.</b> Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = e^x - x - 1$.</p>
+  <ol class="q">
+    <li>Étudier les variations de $g$. <span class="pts">(0,75 pt)</span></li>
+    <li>En déduire que pour tout réel $x$, $g(x) \geq 0$. <span class="pts">(0,5 pt)</span></li>
+  </ol>
+  <p><b>II.</b> On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x - 1 + (x + 2)e^{-x}$. On désigne par $(C)$ sa courbe représentative dans un repère orthonormé $(O, \vec{i}, \vec{j})$.</p>
+  <ol class="q">
+    <li>
+      <ol class="sq">
+        <li>Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ et montrer que la droite $\Delta : y = x - 1$ est une asymptote à $(C)$ au voisinage de $+\infty$. <span class="pts">(0,75 pt)</span></li>
+        <li>Étudier la position relative de $(C)$ et $\Delta$. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+    <li>Calculer $\displaystyle\lim_{x \to -\infty} f(x)$ et $\displaystyle\lim_{x \to -\infty} \dfrac{f(x)}{x}$. Interpréter graphiquement le résultat. <span class="pts">(0,75 pt)</span></li>
+    <li>
+      <ol class="sq">
+        <li>Montrer que pour tout réel $x$, $f'(x) = e^{-x}\, g(x)$. <span class="pts">(0,5 pt)</span></li>
+        <li>Dresser le tableau de variation de $f$. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+    <li>
+      <ol class="sq">
+        <li>Montrer que l'équation $f(x) = 0$ admet dans $\mathbb{R}$ une unique solution $\alpha$ et vérifier que $-1{,}5 < \alpha < -1{,}4$. <span class="pts">(0,5 pt)</span></li>
+        <li>Écrire une équation de la tangente $T$ à $(C)$ au point d'abscisse $0$. <span class="pts">(0,25 pt)</span></li>
+      </ol>
+    </li>
+    <li>Dans la figure 2 de l'annexe, tracer $\Delta$, $T$ et la courbe $(C)$. <span class="pts">(0,75 pt)</span></li>
+    <li>
+      <ol class="sq">
+        <li>Montrer que $f$ réalise une bijection de $\mathbb{R}$ sur $\mathbb{R}$. <span class="pts">(0,25 pt)</span></li>
+        <li>Tracer dans la figure 2 la courbe $(C')$ de la fonction réciproque $f^{-1}$. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+  </ol>
+  <p class="fin">— Annexe page suivante —</p>
+
+  <div class="saut-page"></div>
+  <table class="entete"><tr><td class="gros">Annexe à rendre avec la copie</td><td>Nom et prénom : ............................................</td></tr></table>
+  <figure><img src="img/annexe_fig1_vide.png" style="width:58%"><figcaption>Figure 1 (exercice 1) — plan complexe $(O, \vec{u}, \vec{v})$</figcaption></figure>
+  <figure><img src="img/annexe_fig2_vide.png" style="width:58%"><figcaption>Figure 2 (exercice 4) — repère orthonormé $(O, \vec{i}, \vec{j})$</figcaption></figure>
+</main>
+
+<footer class="pied">Structure : sujets 2024–2026 (complexes 5 · arithmétique 4 · matrices 4 · fonction exp 7). Modèles : Bac 2025 principale Ex. 1 (complexes, annexe) ; Bac 2026 principale Ex. 2 (arithmétique, problème d'achat) ; Bac 2025 principale Ex. 3 (matrices, prix d'articles) ; Bac 2016 contrôle Ex. 3 et Bac 2020 principale Ex. 3 (fonction exp, asymptote oblique, réciproque) · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

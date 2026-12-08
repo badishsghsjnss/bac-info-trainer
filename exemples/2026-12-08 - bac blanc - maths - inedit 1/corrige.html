@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Corrigé — Bac blanc n° 1 — Mathématiques</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">CORRIGÉ — BAC BLANC N° 1</td></tr>
+  <tr><td>Épreuve : <b>Mathématiques</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Durée : 3 h · Coefficient : 3 · <b>20 points</b></td></tr>
+</table>
+<div class="mention">Corrigé rédigé comme une copie de bac. Les points de chaque question sont dans les cases bleues.</div>
+
+<main>
+  <h2 class="exo">Exercice 1 <span class="pts-exo">(5 points)</span></h2>
+  <p><b>1) a.</b></p>
+  <div class="rep"><span class="note">0,25</span>$(1 + i)^2 = 1 + 2i + i^2 = 1 + 2i - 1 = \boxed{2i}$.</div>
+  <p><b>1) b.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $\Delta = (3 + 5i)^2 - 4(-4 + 7i) = 9 + 30i - 25 + 16 - 28i = 2i = (1 + i)^2$. Les solutions sont
+    $$z_1 = \dfrac{3 + 5i - (1 + i)}{2} = 1 + 2i \qquad z_2 = \dfrac{3 + 5i + 1 + i}{2} = 2 + 3i$$
+    $\boxed{S_{\mathbb{C}} = \{1 + 2i\,;\ 2 + 3i\}}$.
+  </div>
+  <p><b>2) a.</b> <span class="note" style="float:none">0,5</span> Voir la figure 1 complétée plus bas.</p>
+  <p><b>2) b.</b></p>
+  <div class="rep"><span class="note">1</span>
+    $\dfrac{z_C - z_A}{z_B - z_A} = \dfrac{-1 + i}{1 + i} = \dfrac{(-1 + i)(1 - i)}{(1 + i)(1 - i)} = \dfrac{-1 + i + i + 1}{2} = \boxed{i}$.<br>
+    $\left|\dfrac{z_C - z_A}{z_B - z_A}\right| = |i| = 1$, donc $AC = AB$ ; et $\dfrac{z_C - z_A}{z_B - z_A}$ est imaginaire pur, donc $(AB) \perp (AC)$.
+    Le triangle $ABC$ est <b>rectangle et isocèle en $A$</b>.
+  </div>
+  <p><b>2) c.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $ABC$ est rectangle isocèle en $A$ ; $ABDC$ est un carré si et seulement si $ABDC$ est un parallélogramme, c'est-à-dire $\overrightarrow{AB} = \overrightarrow{CD}$ :
+    $z_D - z_C = z_B - z_A \Rightarrow z_D = z_B + z_C - z_A = 2 + 3i + 3i - 1 - 2i$, $\boxed{z_D = 1 + 4i}$.
+  </div>
+  <p><b>2) d.</b></p>
+  <div class="rep"><span class="note">0,5</span>$AB = |z_B - z_A| = |1 + i| = \sqrt{2}$, donc l'aire du carré est $AB^2 = \boxed{2}$ (unités d'aire).</div>
+  <p><b>3) a.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $|z - 1 - 2i| = \sqrt{2} \iff |z - z_A| = \sqrt{2} \iff AM = \sqrt{2}$ : $(\Gamma)$ est le <b>cercle de centre $A$ et de rayon $\sqrt{2}$</b>.
+    $AB = |1 + i| = \sqrt{2}$ et $AC = |-1 + i| = \sqrt{2}$, donc $B \in (\Gamma)$ et $C \in (\Gamma)$.
+  </div>
+  <p><b>3) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>$AD = |z_D - z_A| = |2i| = \boxed{2}$ et $\sqrt{2}\, AB = \sqrt{2} \times \sqrt{2} = 2$, donc $AD = \sqrt{2}\, AB$ (diagonale du carré).</div>
+  <figure><img src="img/annexe_fig1_corrige.png" style="width:46%"><figcaption>Figure 1 complétée : $A$, $B$, $C$, $D$, le carré $ABDC$ et le cercle $(\Gamma)$.</figcaption></figure>
+
+  <h2 class="exo">Exercice 2 <span class="pts-exo">(4 points)</span></h2>
+  <p><b>1) a.</b></p>
+  <div class="rep"><span class="note">0,25</span>$7 \times (-1) - 5 \times (-2) = -7 + 10 = 3$, donc $(-1, -2)$ est une solution de $(E)$.</div>
+  <p><b>1) b.</b></p>
+  <div class="rep"><span class="note">1</span>
+    Soit $(x, y)$ une solution : $7x - 5y = 3 = 7(-1) - 5(-2)$, donc $7(x + 1) = 5(y + 2)$.
+    $5$ divise $7(x + 1)$ et $\mathrm{PGCD}(5, 7) = 1$, donc d'après le théorème de Gauss $5$ divise $x + 1$ : $x = -1 + 5k$, $k \in \mathbb{Z}$.
+    Alors $7 \times 5k = 5(y + 2)$, d'où $y = -2 + 7k$.<br>
+    Réciproquement, $7(-1 + 5k) - 5(-2 + 7k) = -7 + 35k + 10 - 35k = 3$.
+    $$\boxed{S_{\mathbb{Z} \times \mathbb{Z}} = \{(-1 + 5k\,,\ -2 + 7k),\ k \in \mathbb{Z}\}}$$
+  </div>
+  <p><b>2) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>$d$ divise $x$ et $y$, donc $d$ divise $7x - 5y = 3$. Les diviseurs positifs de $3$ sont $1$ et $3$ : $\boxed{d = 1 \text{ ou } d = 3}$.</div>
+  <p><b>2) b.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $d = 3 \iff 3 \mid x$ et $3 \mid y$.
+    $x = -1 + 5k \equiv 0\,[3] \iff 2k \equiv 1\,[3] \iff k \equiv 2\,[3]$ ; $y = -2 + 7k \equiv 0\,[3] \iff k \equiv 2\,[3]$.
+    Donc $k = 2 + 3m$, $m \in \mathbb{Z}$ : $\boxed{(x, y) = (9 + 15m\,,\ 12 + 21m),\ m \in \mathbb{Z}}$.
+  </div>
+  <p><b>3) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>Le prix des clés est $7x$ ; les bons paient $5y$ ; il reste $3$ dinars : $7x - 5y = 3$, avec $x$ et $y$ entiers : $(x, y)$ est solution de $(E)$.</div>
+  <p><b>3) b.</b></p>
+  <div class="rep"><span class="note">1</span>
+    $x = -1 + 5k$ avec $1 \leq x < 8$ : $2 \leq 5k < 9$, donc $k = 1$. Alors $x = 4$ et $y = -2 + 7 = 5$.
+    Le club a acheté $\boxed{4 \text{ clés USB}}$ et utilisé $\boxed{5 \text{ bons}}$ (vérification : $28 - 25 = 3$).
+  </div>
+
+  <h2 class="exo">Exercice 3 <span class="pts-exo">(4 points)</span></h2>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $\det A = 1\begin{vmatrix} 2 & 1 \\ 2 & 1 \end{vmatrix} - 1\begin{vmatrix} 1 & 1 \\ 3 & 1 \end{vmatrix} + 1\begin{vmatrix} 1 & 2 \\ 3 & 2 \end{vmatrix} = 0 - (-2) + (-4) = \boxed{-2}$.
+    $\det A \neq 0$, donc $A$ est inversible.
+  </div>
+  <p><b>2) a.</b></p>
+  <div class="rep"><span class="note">1</span>$A \times B = \begin{pmatrix} -2 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & -2 \end{pmatrix} = \boxed{-2\, I_3}$.</div>
+  <p><b>2) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>$A \times \left(-\dfrac{1}{2} B\right) = I_3$, donc $\boxed{A^{-1} = -\dfrac{1}{2} B = \begin{pmatrix} 0 & -\frac12 & \frac12 \\ -1 & 1 & 0 \\ 2 & -\frac12 & -\frac12 \end{pmatrix}}$.</div>
+  <p><b>3) a.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    Les trois achats donnent le système $\begin{cases} x + y + z = 45 \\ x + 2y + z = 60 \\ 3x + 2y + z = 100 \end{cases}$, qui s'écrit $A \times \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 45 \\ 60 \\ 100 \end{pmatrix}$.
+  </div>
+  <p><b>3) b.</b></p>
+  <div class="rep"><span class="note">1</span>
+    $\begin{pmatrix} x \\ y \\ z \end{pmatrix} = A^{-1}\begin{pmatrix} 45 \\ 60 \\ 100 \end{pmatrix} = -\dfrac{1}{2}\begin{pmatrix} 60 - 100 \\ 90 - 120 \\ -180 + 60 + 100 \end{pmatrix} = -\dfrac{1}{2}\begin{pmatrix} -40 \\ -30 \\ -20 \end{pmatrix} = \begin{pmatrix} 20 \\ 15 \\ 10 \end{pmatrix}$.
+    Une clé coûte $\boxed{20 \text{ DT}}$, une souris $\boxed{15 \text{ DT}}$ et un câble $\boxed{10 \text{ DT}}$.
+  </div>
+
+  <h2 class="exo">Exercice 4 <span class="pts-exo">(7 points)</span></h2>
+  <p><b>I. 1)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $g$ est dérivable sur $\mathbb{R}$ et $g'(x) = e^x - 1$ : $g'(x) < 0$ si $x < 0$, $g'(x) > 0$ si $x > 0$, $g'(0) = 0$.<br>
+    $\displaystyle\lim_{x \to -\infty} g(x) = +\infty$ (car $e^x \to 0$ et $-x - 1 \to +\infty$) ; $\displaystyle\lim_{x \to +\infty} g(x) = \lim_{x \to +\infty} x\left(\dfrac{e^x}{x} - 1 - \dfrac{1}{x}\right) = +\infty$.
+    <table class="don">
+      <tr><td>$x$</td><td>$-\infty$</td><td></td><td>$0$</td><td></td><td>$+\infty$</td></tr>
+      <tr><td>$g'(x)$</td><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr>
+      <tr><td>$g$</td><td>$+\infty$</td><td>$\searrow$</td><td>$0$</td><td>$\nearrow$</td><td>$+\infty$</td></tr>
+    </table>
+  </div>
+  <p><b>I. 2)</b></p>
+  <div class="rep"><span class="note">0,5</span>$g$ admet un minimum égal à $g(0) = 1 - 0 - 1 = 0$, donc pour tout réel $x$, $\boxed{g(x) \geq 0}$.</div>
+  <p><b>II. 1) a.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $f(x) - (x - 1) = (x + 2)e^{-x} = x e^{-x} + 2e^{-x}$ et $\displaystyle\lim_{x \to +\infty} x e^{-x} = 0$, $\displaystyle\lim_{x \to +\infty} e^{-x} = 0$.
+    Donc $\displaystyle\lim_{x \to +\infty} \big(f(x) - (x - 1)\big) = 0$ et $\displaystyle\lim_{x \to +\infty} f(x) = +\infty$ : $\Delta : y = x - 1$ est une asymptote à $(C)$ au voisinage de $+\infty$.
+  </div>
+  <p><b>II. 1) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    $f(x) - (x - 1) = (x + 2)e^{-x}$ a le signe de $x + 2$ :
+    $(C)$ est au-dessus de $\Delta$ sur $]-2, +\infty[$, au-dessous sur $]-\infty, -2[$, et $(C) \cap \Delta = \{(-2, -3)\}$.
+  </div>
+  <p><b>II. 2)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    $\displaystyle\lim_{x \to -\infty} (x + 2) = -\infty$ et $\displaystyle\lim_{x \to -\infty} e^{-x} = +\infty$, donc $\displaystyle\lim_{x \to -\infty} f(x) = \boxed{-\infty}$.<br>
+    $\dfrac{f(x)}{x} = 1 - \dfrac{1}{x} + \left(1 + \dfrac{2}{x}\right)e^{-x}$, donc $\displaystyle\lim_{x \to -\infty} \dfrac{f(x)}{x} = \boxed{+\infty}$.<br>
+    <b>Interprétation :</b> $(C)$ admet au voisinage de $-\infty$ une branche parabolique de direction celle de l'axe des ordonnées $(O, \vec{j})$.
+  </div>
+  <p><b>II. 3) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    $f'(x) = 1 + e^{-x} - (x + 2)e^{-x} = 1 - (x + 1)e^{-x} = e^{-x}\left(e^x - x - 1\right) = \boxed{e^{-x}\, g(x)}$.
+  </div>
+  <p><b>II. 3) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    $e^{-x} > 0$ et $g(x) \geq 0$, avec $g(x) = 0$ seulement pour $x = 0$ : $f$ est strictement croissante sur $\mathbb{R}$. $f(0) = -1 + 2 = 1$.
+    <table class="don">
+      <tr><td>$x$</td><td>$-\infty$</td><td></td><td>$0$</td><td></td><td>$+\infty$</td></tr>
+      <tr><td>$f'(x)$</td><td></td><td>$+$</td><td>$0$</td><td>$+$</td><td></td></tr>
+      <tr><td>$f$</td><td>$-\infty$</td><td>$\nearrow$</td><td>$1$</td><td>$\nearrow$</td><td>$+\infty$</td></tr>
+    </table>
+  </div>
+  <p><b>II. 4) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    $f$ est continue et strictement croissante sur $\mathbb{R}$ et $f(\mathbb{R}) = \mathbb{R}$, qui contient $0$ : l'équation $f(x) = 0$ admet une unique solution $\alpha$.
+    $f(-1{,}5) = -2{,}5 + 0{,}5\,e^{1{,}5} \approx -0{,}26 < 0$ et $f(-1{,}4) = -2{,}4 + 0{,}6\,e^{1{,}4} \approx 0{,}03 > 0$, donc $\boxed{-1{,}5 < \alpha < -1{,}4}$.
+  </div>
+  <p><b>II. 4) b.</b></p>
+  <div class="rep"><span class="note">0,25</span>$f'(0) = e^{0}\, g(0) = 0$ et $f(0) = 1$ : $\boxed{T : y = 1}$ (tangente horizontale).</div>
+  <p><b>II. 5) et 6) b.</b> <span class="note" style="float:none">0,75 + 0,5</span> (6 b) $(C')$ est la symétrique de $(C)$ par rapport à la droite $y = x$ ; elle a une tangente verticale au point $(1, 0)$.</p>
+  <figure><img src="img/annexe_fig2_corrige.png" style="width:56%"><figcaption>Figure 2 complétée : $(C)$, $\Delta$, $T$, $\alpha \approx -1{,}41$ et $(C')$.</figcaption></figure>
+
+  <p><b>II. 6) a.</b></p>
+  <div class="rep"><span class="note">0,25</span>$f$ est continue et strictement croissante sur $\mathbb{R}$, donc elle réalise une bijection de $\mathbb{R}$ sur $f(\mathbb{R}) = \left]\displaystyle\lim_{-\infty} f, \lim_{+\infty} f\right[ = \mathbb{R}$.</div>
+  <h3 class="partie">Barème récapitulatif</h3>
+  <table class="bareme">
+    <tr><th>Exercice</th><th>Chapitre</th><th>Questions</th><th>Points</th></tr>
+    <tr><td>1</td><td>Nombres complexes</td><td>0,25 · 0,75 · 0,5 · 1 · 0,75 · 0,5 · 0,75 · 0,5</td><td>5</td></tr>
+    <tr><td>2</td><td>Arithmétique</td><td>0,25 · 1 · 0,5 · 0,75 · 0,5 · 1</td><td>4</td></tr>
+    <tr><td>3</td><td>Matrices et systèmes</td><td>0,75 · 1 · 0,5 · 0,75 · 1</td><td>4</td></tr>
+    <tr><td>4</td><td>Fonction exponentielle</td><td>0,75 · 0,5 · 0,75 · 0,5 · 0,75 · 0,5 · 0,5 · 0,5 · 0,25 · 0,75 · 0,25 · 0,5</td><td>7</td></tr>
+    <tr><td colspan="3"><b>Total</b></td><td><b>20</b></td></tr>
+  </table>
+</main>
+
+<footer class="pied">Valeurs vérifiées avec Python ($\alpha \approx -1{,}412$ ; $A \times B = -2I_3$ ; prix $20$, $15$, $10$ DT) · Cours : Taki — Nombres complexes, Systèmes (matrices) · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

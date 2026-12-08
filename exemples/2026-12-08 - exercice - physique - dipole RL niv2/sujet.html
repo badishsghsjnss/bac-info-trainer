@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Exercice — Dipôle RL (niv. 2)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">EXERCICE D'ENTRAÎNEMENT — TYPE BAC</td></tr>
+  <tr><td>Épreuve : <b>Sciences physiques</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Chapitre : <b>Bobine et dipôle RL</b> · Niveau <b>2</b></td></tr>
+  <tr><td colspan="3">Durée conseillée : <b>40 min</b> &nbsp;·&nbsp; Total : <b>5,5 points</b> &nbsp;·&nbsp; Calculatrice non programmable autorisée</td></tr>
+</table>
+<div class="mention">Exercice inédit d'entraînement, rédigé sur le modèle des sujets officiels — ce n'est pas un sujet officiel.</div>
+
+<main>
+  <h2 class="exo">Exercice <span class="pts-exo">(5,5 points)</span></h2>
+  <figure class="d">
+    <svg viewBox="0 0 300 190" width="300" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="13" stroke="#111" fill="none" stroke-width="1.4">
+      <!-- fil du haut -->
+      <line x1="40" y1="30" x2="95" y2="30"/>
+      <!-- interrupteur K -->
+      <circle cx="98" cy="30" r="2.5" fill="#111"/><line x1="100" y1="29" x2="124" y2="16"/><circle cx="128" cy="30" r="2.5" fill="#111"/>
+      <text x="106" y="12" stroke="none" fill="#111">K</text>
+      <line x1="131" y1="30" x2="180" y2="30"/>
+      <!-- bobine -->
+      <path d="M180 30 q7 -14 14 0 q7 -14 14 0 q7 -14 14 0 q7 -14 14 0"/>
+      <line x1="236" y1="30" x2="260" y2="30"/><line x1="260" y1="30" x2="260" y2="70"/>
+      <text x="186" y="56" stroke="none" fill="#111">(L, r)</text>
+      <!-- résistor R0 vertical -->
+      <rect x="250" y="70" width="20" height="50" fill="#fff"/>
+      <text x="276" y="100" stroke="none" fill="#111">R₀</text>
+      <line x1="260" y1="120" x2="260" y2="160"/><line x1="260" y1="160" x2="40" y2="160"/>
+      <!-- générateur -->
+      <line x1="40" y1="160" x2="40" y2="104"/><line x1="28" y1="94" x2="52" y2="94" stroke-width="1.4"/><line x1="33" y1="104" x2="47" y2="104" stroke-width="3"/><line x1="40" y1="94" x2="40" y2="30"/>
+      <text x="56" y="103" stroke="none" fill="#111">E</text><text x="16" y="90" stroke="none" fill="#111" font-size="12">+</text>
+      <!-- courant i -->
+      <path d="M150 30 l-7 -4 m7 4 l-7 4"/><text x="146" y="46" stroke="none" fill="#111">i</text>
+      <!-- voie Y de l'oscilloscope -->
+      <line x1="260" y1="70" x2="290" y2="70" stroke-dasharray="3 2"/><text x="268" y="64" stroke="none" fill="#2f6fb3" font-size="11">Y</text>
+      <line x1="260" y1="160" x2="290" y2="172" stroke-dasharray="3 2"/><text x="270" y="184" stroke="none" fill="#2f6fb3" font-size="11">masse</text>
+    </svg>
+    <figcaption>Figure 1</figcaption>
+  </figure>
+  <p>On réalise le circuit de la <b>figure 1</b>, constitué de :</p>
+  <ul style="margin:2px 0 4px 0">
+    <li>un générateur de tension idéal de f.é.m. $E = 12 \text{ V}$ ;</li>
+    <li>une bobine d'inductance $L$ et de résistance $r$ inconnues ;</li>
+    <li>un conducteur ohmique de résistance $R_0 = 40\ \Omega$ ;</li>
+    <li>un interrupteur $K$.</li>
+  </ul>
+  <p>À l'instant $t = 0$, on ferme l'interrupteur $K$. Un oscilloscope à mémoire permet de visualiser la tension $u_{R_0}(t)$ aux bornes du conducteur ohmique. On obtient la courbe de la <b>figure 2</b>, où $(D)$ est la tangente à la courbe à l'instant $t = 0$.</p>
+  <div class="clear"></div>
+
+  <ol class="q">
+    <li>
+      <ol class="sq">
+        <li>Nommer le phénomène qui se produit dans la bobine à la fermeture de $K$ et préciser son effet sur l'établissement du courant. <span class="pts">(0,25 pt)</span></li>
+        <li>Montrer que l'intensité $i(t)$ du courant vérifie l'équation différentielle $\dfrac{di}{dt} + \dfrac{1}{\tau}\, i = \dfrac{E}{L}$, où $\tau$ est une constante à exprimer en fonction de $L$, $R_0$ et $r$. <span class="pts">(0,75 pt)</span></li>
+        <li>Vérifier que $i(t) = I_0\left(1 - e^{-\frac{t}{\tau}}\right)$ est solution de cette équation, où $I_0$ est une constante à exprimer en fonction de $E$, $R_0$ et $r$. <span class="pts">(0,75 pt)</span></li>
+      </ol>
+    </li>
+    <li>En exploitant la courbe de la figure 2 :
+      <ol class="sq">
+        <li>Déterminer la valeur $U_0$ de la tension $u_{R_0}$ en régime permanent. En déduire la valeur de $I_0$. <span class="pts">(0,5 pt)</span></li>
+        <li>Déterminer graphiquement la valeur de la constante de temps $\tau$, en précisant la méthode utilisée. <span class="pts">(0,5 pt)</span></li>
+        <li>En déduire les valeurs de $r$ et de $L$. <span class="pts">(1 pt)</span></li>
+      </ol>
+    </li>
+    <li>Le régime permanent étant établi :
+      <ol class="sq">
+        <li>Calculer la tension $u_B$ aux bornes de la bobine. <span class="pts">(0,5 pt)</span></li>
+        <li>Calculer l'énergie magnétique $E_L$ emmagasinée dans la bobine. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+    <li>On remplace le conducteur ohmique par un autre de résistance $R_0' = 90\ \Omega$. Préciser, en le justifiant, si le régime permanent est atteint plus rapidement ou plus lentement que dans l'expérience précédente, et calculer la nouvelle intensité $I_0'$ en régime permanent. <span class="pts">(0,75 pt)</span></li>
+  </ol>
+
+  <figure><img src="img/figure2_uR0.png" style="width:78%"><figcaption>Figure 2 — tension $u_{R_0}(t)$ aux bornes du conducteur ohmique</figcaption></figure>
+</main>
+
+<footer class="pied">Modèle : Bac 2021 principale, Exercice 1 et Bac 2022 principale, Exercice 1 (établissement du courant dans un dipôle RL, exploitation d'un oscillogramme) · Cours : Taki — Le dipôle RL · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Correction de copie — Dipôle RL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">CORRECTION DE COPIE</td></tr>
+  <tr><td>Épreuve : <b>Sciences physiques</b></td><td>Exercice : <b>Bobine et dipôle RL · niveau 2</b></td><td>Copie : <b>copie_exemple.md</b> (fictive)</td></tr>
+</table>
+<div class="mention">Correction au 0,25 avec le barème du corrigé · sujet : exemples/2026-12-08 - exercice - physique - dipole RL niv2</div>
+
+<main>
+  <h2 class="exo">Note : 3,5 / 5,5 <span class="pts-exo">(soit 12,75 / 20)</span></h2>
+  <table class="bareme">
+    <tr><th>Question</th><th>1.a</th><th>1.b</th><th>1.c</th><th>2.a</th><th>2.b</th><th>2.c</th><th>3.a</th><th>3.b</th><th>4</th><th>Total</th></tr>
+    <tr><td>Barème</td><td>0,25</td><td>0,75</td><td>0,75</td><td>0,5</td><td>0,5</td><td>1</td><td>0,5</td><td>0,5</td><td>0,75</td><td>5,5</td></tr>
+    <tr><td><b>Obtenu</b></td><td>0,25</td><td>0,25</td><td>0,5</td><td>0,5</td><td>0,25</td><td>0,5</td><td>0,5</td><td>0,25</td><td>0,5</td><td><b>3,5</b></td></tr>
+  </table>
+
+  <p><b>1) a.</b> <i>Ta réponse :</i> « auto-induction, la bobine retarde l'établissement du courant ». <span class="note">0,25 / 0,25</span></p>
+  <p>✅ Juste et complet.</p>
+
+  <p><b>1) b.</b> <i>Ta réponse :</i> $E = L\dfrac{di}{dt} + R_0\, i$, donc $\tau = \dfrac{L}{R_0}$. <span class="note">0,25 / 0,75</span></p>
+  <p>✅ Loi des mailles utilisée. ❌ La tension aux bornes de la bobine oublie sa résistance : $u_B = L\dfrac{di}{dt} + r\,i$, donc $\tau$ est faux.</p>
+  <div class="rep">$u_B + u_{R_0} = E \Rightarrow L\dfrac{di}{dt} + (R_0 + r)\,i = E \Rightarrow \dfrac{di}{dt} + \dfrac{R_0 + r}{L}\, i = \dfrac{E}{L}$, avec $\boxed{\tau = \dfrac{L}{R_0 + r}}$.</div>
+
+  <p><b>1) c.</b> <i>Ta réponse :</i> substitution correcte, $I_0 = \dfrac{E}{R_0}$. <span class="note">0,5 / 0,75</span></p>
+  <p>✅ Méthode de vérification juste (erreur reportée de 1.b, non pénalisée deux fois). ❌ $I_0$ doit dépendre de $r$.</p>
+  <div class="rep">$\dfrac{I_0}{\tau} = \dfrac{E}{L} \Rightarrow \boxed{I_0 = \dfrac{E}{R_0 + r}}$.</div>
+
+  <p><b>2) a.</b> <i>Ta réponse :</i> $U_0 = 9{,}6 \text{ V}$ ; $I_0 = \dfrac{9{,}6}{40} = 0{,}24 \text{ A}$. <span class="note">0,5 / 0,5</span></p>
+  <p>✅ Lecture, expression littérale, application numérique et unité : parfait.</p>
+
+  <p><b>2) b.</b> <i>Ta réponse :</i> « $\tau = 6$ ms car à $\tau$ la tension vaut 6 V ». <span class="note">0,25 / 0,5</span></p>
+  <p>✅ Bonne idée (à $t = \tau$, $u_{R_0} = 0{,}63\,U_0$). ❌ Lecture fausse : il faut chercher l'<b>abscisse</b> du point d'ordonnée $0{,}63 \times 9{,}6 = 6{,}05 \text{ V}$, et la méthode doit être écrite.</p>
+  <div class="rep">$0{,}63\,U_0 = 0{,}63 \times 9{,}6 \approx 6{,}05 \text{ V}$ ; le point de la courbe d'ordonnée $6{,}05 \text{ V}$ a pour abscisse $\boxed{\tau = 4 \text{ ms}}$. (Même résultat avec la tangente à l'origine $(D)$, qui coupe $u_{R_0} = U_0$ à $t = \tau$.)</div>
+
+  <p><b>2) c.</b> <i>Ta réponse :</i> $r = 10\ \Omega$ ; $L = \tau R_0 = 0{,}24 \text{ H}$. <span class="note">0,5 / 1</span></p>
+  <p>✅ $r$ juste (0,5). ❌ $L$ : formule $\tau = \dfrac{L}{R_0}$ fausse et $\tau$ faux.</p>
+  <div class="rep">$L = \tau\,(R_0 + r) = 4 \times 10^{-3} \times (40 + 10)$, $\boxed{L = 0{,}2 \text{ H}}$.</div>
+
+  <p><b>3) a.</b> <i>Ta réponse :</i> $u_B = 0 + 10 \times 0{,}24 = 2{,}4 \text{ V}$. <span class="note">0,5 / 0,5</span></p>
+  <p>✅ Juste : tu as bien utilisé $\dfrac{di}{dt} = 0$ en régime permanent.</p>
+
+  <p><b>3) b.</b> <i>Ta réponse :</i> $E_L = 0{,}5 \times 0{,}24 \times 0{,}24^2 = 6{,}9 \times 10^{-3}$. <span class="note">0,25 / 0,5</span></p>
+  <p>✅ Formule juste, calcul cohérent avec ton $L$ (erreur reportée). ❌ <b>Unité absente</b> : −0,25.</p>
+  <div class="rep">$E_L = \dfrac{1}{2} L I_0^2 = \dfrac{1}{2} \times 0{,}2 \times 0{,}24^2$, $\boxed{E_L = 5{,}76 \times 10^{-3} \text{ J}}$.</div>
+
+  <p><b>4)</b> <i>Ta réponse :</i> « $R_0$ augmente donc $\tau$ diminue, plus rapide ; $I_0' = \dfrac{12}{90} = 0{,}13 \text{ A}$ ». <span class="note">0,5 / 0,75</span></p>
+  <p>✅ Conclusion juste. ❌ Justification sans l'expression de $\tau$ ; $I_0'$ oublie encore $r$.</p>
+  <div class="rep">$\tau' = \dfrac{L}{R_0' + r} = \dfrac{0{,}2}{100} = 2 \text{ ms} < 4 \text{ ms}$ : régime permanent atteint plus rapidement. $I_0' = \dfrac{E}{R_0' + r} = \dfrac{12}{100}$, $\boxed{I_0' = 0{,}12 \text{ A}}$.</div>
+
+  <h3 class="partie">Ce qu'il faut retravailler</h3>
+  <ol>
+    <li><b>La bobine réelle</b> : toujours $u_B = L\dfrac{di}{dt} + r\,i$, donc $R_{\text{totale}} = R_0 + r$ dans $\tau$ et dans $I_0$ (3 questions perdues à cause de cette erreur). Relire : <code>references/physique/taki-resumes/04 - Le dipôle RL (résumé Taki).md</code>.</li>
+    <li><b>Lecture de $\tau$</b> : calculer $0{,}63\,U_0$, puis lire l'abscisse ; écrire la méthode sur la copie. Exemples réels : Bac 2021 principale, Exercice 1 (<code>references/physique/bac-par-chapitre/02 - Bobine, induction et dipôle RL.md</code>).</li>
+    <li><b>Unités</b> : chaque résultat numérique avec son unité (−0,25 à chaque oubli).</li>
+  </ol>
+</main>
+
+<footer class="pied">Correction produite par /corrige · règles du correcteur : programme/physique_format_bac.md · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>
