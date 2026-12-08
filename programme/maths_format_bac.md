@@ -30,3 +30,20 @@ Variantes : 5 exercices (2009, 2022 contrôle), un QCM ou vrai / faux justifié 
 - Barème au quart de point. Le sujet ne donne que le total de chaque exercice : pour un sujet inédit, indiquer le barème de chaque question (0,25 à 1 point).
 - Résultat juste sans justification : une partie des points seulement. Méthode juste avec une erreur de calcul : points de méthode. Erreur reportée : on ne pénalise pas deux fois.
 - Interprétation graphique oubliée : perte de 0,25 à chaque fois.
+
+## Méthodes du programme seulement (raccourcis interdits)
+
+Une réponse juste obtenue par une méthode qui n'est pas au programme de 4ème SI n'est pas une réponse de bac : dans les corrigés générés, on ne l'utilise jamais ; quand on corrige ma copie, la partie concernée ne reçoit pas ses points (ou des points partiels si le résultat est juste et la méthode du programme est évidente derrière), et on montre la méthode attendue. Sources : `programme/maths_programme.md`, résumés `references/maths/taki/` (limites usuelles, méthodes de calcul), corrigés officiels. ⚠️ = à confirmer avec le professeur.
+
+| Interdit / hors programme | À écrire |
+|---|---|
+| Règle de L'Hôpital, développements limités, équivalents ($\sim$), « croissances comparées » non listées | factoriser par le terme dominant, quantité conjuguée, **limites usuelles du cours** ($\dfrac{\ln x}{x}$, $x\ln x$, $\dfrac{\ln(1+x)}{x}$, $\dfrac{e^x}{x}$, $xe^x$, $\dfrac{\sin x}{x}$…), ou reconnaître un **nombre dérivé** ($\displaystyle\lim_{x\to a}\dfrac{f(x)-f(a)}{x-a} = f'(a)$) |
+| Résultat de la calculatrice sans calcul (limite, dérivée, solution, intégrale) | calcul détaillé ; la calculatrice sert seulement aux valeurs numériques et aux encadrements |
+| « On voit sur la courbe que… » quand on demande de montrer | dérivée, signe, tableau de variation (la lecture graphique seulement si l'énoncé dit « graphiquement ») |
+| T.V.I. sans hypothèses | citer « $f$ continue et strictement monotone sur $[a,b]$ » et $f(a)\times f(b) < 0$ |
+| « Évident », « par récurrence immédiate » | initialisation, hérédité, conclusion |
+| Formes trigonométrique / exponentielle, arguments ⚠️, similitudes, rotations | forme algébrique, module, conjugué, quotient $\dfrac{z_C - z_A}{z_B - z_A}$ calculé algébriquement — sauf si l'énoncé introduit l'argument |
+| Inverse d'une matrice par la comatrice ⚠️ ou la calculatrice | la méthode guidée par le sujet : calculer $A \times B$, obtenir $kI_3$, en déduire $A^{-1} = \dfrac{1}{k}B$ |
+| Équations différentielles, intégration par parties ⚠️, lois continues | méthode du chapitre au programme (primitives usuelles, $u'u^n$, $\dfrac{u'}{u}$, $u'e^u$) |
+| Statistiques : valeurs sans formule | formule (point moyen, $\mathrm{cov}$, $r$, $a = \dfrac{\mathrm{cov}(x,y)}{V(x)}$) puis valeur ; valeurs directes à la calculatrice seulement si l'énoncé dit « à l'aide de la calculatrice » |
+| Arithmétique : « on teste tous les cas » sans organisation | tableau des restes modulo $n$, Bézout / Gauss **nommés**, $a \equiv b\,[n]$ |

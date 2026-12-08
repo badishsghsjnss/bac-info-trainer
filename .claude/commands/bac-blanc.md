@@ -15,7 +15,7 @@ Lis `programme/<matière>_format_bac.md` : durée, coefficient, nombre d'exercic
   - Choix des chapitres : couvre les chapitres les plus fréquents de l'index, sans répéter deux fois le même chapitre, en tenant compte des chapitres que j'ai demandés ou exclus. Si je ne dis rien, utilise tout le programme de l'année.
   - Chaque exercice est modelé sur un exercice réel (cité dans le pied de page du corrigé), avec un nouveau contexte et de nouvelles valeurs.
   - Difficulté réaliste : questions de cours au début de chaque exercice, une ou deux questions discriminantes à la fin.
-  - Résous tout et vérifie avec Python avant d'écrire le corrigé.
+  - Résous tout et vérifie avec Python avant d'écrire le corrigé ; le corrigé n'utilise que les méthodes du programme (section « raccourcis interdits » du fichier de format).
 
 ## 3. PDF
 - Dossier `sorties/AAAA-MM-JJ - bac blanc - <matière> - <titre court>/`.

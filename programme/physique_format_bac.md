@@ -56,3 +56,18 @@
 - Signe de φ (i en avance ou en retard sur u).
 - Dans la pile : confondre la borne + (cathode, réduction) et la borne − (anode, oxydation).
 - Alcool tertiaire : pas d'oxydation ménagée.
+
+## Méthodes du programme seulement (raccourcis interdits)
+
+Même principe qu'en maths : une méthode hors programme n'apparaît jamais dans un corrigé généré, et dans ma copie la partie concernée perd ses points (points partiels au mieux), avec la méthode attendue montrée. Sources : `programme/physique_programme.md` (hors programme), `references/physique/formulaire.md`, corrigés officiels dans `references/physique/bac-par-chapitre/`. ⚠️ = à confirmer.
+
+| Interdit / hors programme | À écrire |
+|---|---|
+| Nombres complexes, notation $j$, impédance complexe $Z = R + jL\omega$ | **construction de Fresnel** (vecteurs tournants), $Z = \sqrt{R^2 + \left(L\omega - \dfrac{1}{C\omega}\right)^2}$ et $\tan\varphi$ lus sur la construction |
+| Résoudre l'équation différentielle (séparation des variables, Laplace, intégration) | « Vérifier que $u(t) = \dots$ est solution » : remplacer dans l'équation, puis trouver les constantes avec les conditions initiales |
+| Valeur de $\tau$ (ou $T_0$, $U_m$…) donnée sans tracé | méthode visible sur le graphe : tangente à l'origine, ordonnée $0{,}63\,E$ (charge) ou $0{,}37\,U_0$ (décharge), lecture avec la sensibilité de l'oscillogramme |
+| Résultat numérique direct | expression littérale → application numérique → résultat **avec unité** |
+| Formule non vue en cours (tirée d'un autre programme) | formule du formulaire / du cours tunisien ; sinon la démontrer avec la loi des mailles et les relations des dipôles |
+| Lois de Newton, énergie mécanique approfondie, radioactivité | hors programme SI : ne pas les utiliser (oscillations électriques, ondes, signaux seulement) |
+| Chimie : quantité de matière ou réactif limitant « de tête » | **tableau d'avancement**, équation équilibrée, demi-équations pour l'oxydoréduction |
+| Pile : sens du courant sans justification | polarités par les couples (borne +/cathode, réduction ; borne −/anode, oxydation), schéma conventionnel |

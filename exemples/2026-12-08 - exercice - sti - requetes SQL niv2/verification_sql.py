@@ -1,4 +1,4 @@
-"""Teste les requêtes du corrigé sur une base SQLite de test (syntaxe MySQL adaptée seulement pour CURDATE)."""
+"""Teste les requêtes du corrigé sur une base SQLite de test (syntaxe MySQL adaptée seulement pour NOW())."""
 import sqlite3
 db = sqlite3.connect(":memory:")
 db.executescript("""

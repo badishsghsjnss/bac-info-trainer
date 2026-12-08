@@ -124,7 +124,7 @@ WHERE villeAd = 'Sfax' AND nomAd LIKE 'B%' ;</pre>
 <pre class="code">SELECT titre, annee
 FROM Livre L, Categorie C
 WHERE L.idCat = C.idCat AND libCat = 'Roman' ;</pre>
-    Jointure 0,25 · condition sur le libellé 0,25. Avec <code>INNER JOIN Categorie C ON L.idCat = C.idCat</code> : même note.
+    Jointure 0,25 · condition sur le libellé 0,25. <code>INNER JOIN … ON</code> donne le même résultat ⚠️, mais la forme de l'annexe officielle est la jointure dans le <code>WHERE</code>.
   </div>
 
   <p><b>3) d.</b></p>
@@ -147,9 +147,9 @@ WHERE idLiv NOT IN (SELECT idLiv FROM Emprunt) ;</pre>
   <p><b>3) f.</b></p>
   <div class="rep"><span class="note">0,5</span>
 <pre class="code">UPDATE Emprunt
-SET dateRet = CURDATE()
+SET dateRet = NOW()
 WHERE idAd = 'A003' AND idLiv = 'L007' AND dateEmp = '2026-11-20' ;</pre>
-    <code>UPDATE … SET</code> 0,25 · condition complète sur la clé primaire 0,25. <code>dateRet = '2026-12-08'</code> (date du jour écrite) est accepté.
+    <code>UPDATE … SET</code> 0,25 · condition complète sur la clé primaire 0,25. <code>NOW()</code> est la fonction de date du jour de l'annexe SQL (pas <code>CURDATE()</code>) ; <code>dateRet = '2026-12-08'</code> est aussi accepté.
   </div>
 
   <p><b>4)</b></p>
@@ -168,7 +168,7 @@ WHERE idAd = 'A003' AND idLiv = 'L007' AND dateEmp = '2026-11-20' ;</pre>
   <div class="hp"><b>Pièges fréquents.</b> Oublier la jointure en c. et d. (produit cartésien) ; mettre <code>nomAd</code> dans le <code>SELECT</code> sans le mettre dans le <code>GROUP BY</code> ; écrire <code>LIKE 'B*'</code> au lieu de <code>'B%'</code> ; en f., oublier <code>dateEmp</code> dans le <code>WHERE</code> (A003 pourrait avoir emprunté L007 plusieurs fois) ; en 4, ajouter <code>idAut#</code> dans <code>Livre</code> (contredit R1).</div>
 </main>
 
-<footer class="pied">Modèle : Bac 2025 principale, STI, Partie A · Requêtes exécutées sur une base SQLite de test (<code>verification_sql.py</code> ; <code>CURDATE()</code> remplacé par <code>date('now')</code>) · bac-info-trainer, 08/12/2026</footer>
+<footer class="pied">Modèle : Bac 2025 principale, STI, Partie A · Requêtes exécutées sur une base SQLite de test (<code>verification_sql.py</code> ; <code>NOW()</code> remplacé par <code>date('now')</code>) · bac-info-trainer, 08/12/2026</footer>
 
 <script>
   window.__ficheReady = false;

@@ -11,7 +11,7 @@ Un exercice généré ne sort pas de cette liste.
 3. **Anomalies et extension** : redondance, incohérence, association plusieurs-à-plusieurs → table d'association à clé composée ; ajout de table pour éliminer une redondance (ex. champ `pays` → table `Pays`).
 4. **SQL — définition (LDD)** : `CREATE TABLE` avec contraintes, `ALTER TABLE … ADD`, `… MODIFY`, `… DROP`, `… ADD CONSTRAINT … CHECK`, `DROP TABLE`.
 5. **SQL — manipulation (LMD)** : `INSERT INTO … VALUES`, `UPDATE … SET … WHERE`, `DELETE FROM … WHERE`.
-6. **SQL — interrogation** : `SELECT [DISTINCT] … FROM … WHERE`, opérateurs (`=`, `<>`, `BETWEEN`, `IN`, `LIKE` avec `%` et `_`, `IS NULL`), jointures (dans le `WHERE` comme dans les sujets, ou `INNER JOIN`), `ORDER BY … ASC|DESC`, fonctions d'agrégat `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, sous-requêtes (`IN`, `NOT IN`, comparaison à `(SELECT MAX …)`), fonctions de date (`YEAR`, `MONTH`, `CURDATE`, `DATEDIFF`) ⚠️ liste exacte à confirmer.
+6. **SQL — interrogation** : `SELECT [DISTINCT] … FROM … WHERE`, opérateurs (`=`, `<>`, `BETWEEN`, `IN`, `LIKE` avec `%` et `_`, `IS NULL`), jointures (dans le `WHERE` comme dans les sujets, ou `INNER JOIN`), `ORDER BY … ASC|DESC`, fonctions d'agrégat `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, sous-requêtes (`IN`, `NOT IN`, comparaison à `(SELECT MAX …)`), fonctions de date de l'annexe officielle : `DAY`, `MONTH`, `YEAR`, `NOW` (pas `CURDATE` ; `DATEDIFF` ⚠️ absent de l'annexe).
 
 ## Partie B — Programmation web
 
