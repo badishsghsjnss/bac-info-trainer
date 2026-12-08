@@ -102,6 +102,27 @@
   <div class="rep"><span class="note">0,75</span>
     Fidelite (<span class="cp">CodeFid</span>, LibFid)<br>
     Client (<span class="cp">NumCli</span>, NomCli, AdrCli, <span class="ce">CodeFid</span>)<br>
+    <svg viewBox="0 0 520 150" width="460" style="display:block;margin:8px 0" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="12">
+      <!-- Client -->
+      <rect x="20" y="15" width="150" height="122" fill="#fff" stroke="#333"/>
+      <rect x="20" y="15" width="150" height="22" fill="#e8eef7" stroke="#333"/>
+      <text x="95" y="31" text-anchor="middle" font-weight="bold">Client</text>
+      <text x="30" y="55" text-decoration="underline">NumCli</text>
+      <text x="30" y="75">NomCli</text>
+      <text x="30" y="95">AdrCli</text>
+      <text x="30" y="115">CodeFid#</text>
+      <!-- Fidelite -->
+      <rect x="350" y="15" width="150" height="62" fill="#fff" stroke="#333"/>
+      <rect x="350" y="15" width="150" height="22" fill="#e8eef7" stroke="#333"/>
+      <text x="425" y="31" text-anchor="middle" font-weight="bold">Fidelite</text>
+      <text x="360" y="55" text-decoration="underline">CodeFid</text>
+      <text x="360" y="72">LibFid</text>
+      <!-- lien CodeFid# -> CodeFid -->
+      <polyline points="170,111 260,111 260,51 350,51" fill="none" stroke="#2b6cb0" stroke-width="1.5"/>
+      <text x="178" y="105" fill="#2b6cb0" font-weight="bold">∞</text>
+      <text x="338" y="46" fill="#2b6cb0" font-weight="bold">1</text>
+    </svg>
+    Le lien part de la clé étrangère <code>CodeFid#</code> (côté ∞, table fille Client) vers la clé primaire <code>CodeFid</code> (côté 1, table mère Fidelite).<br>
     Fidelite contient les 3 lignes (TBC, très bon client), (BC, bon client), (MC, mauvais client). R1 : un client a <i>un seul</i> code → la clé étrangère va dans Client. R2 : un code peut être partagé → pas de UNIQUE sur CodeFid.
   </div>
   <p><b>3)</b> Un produit peut être vendu par plusieurs fournisseurs</p>
