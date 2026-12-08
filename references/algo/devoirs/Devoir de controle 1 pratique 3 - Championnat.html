@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Fiche — Devoir pratique algo championnat</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee8; --paper: #ffffff;
+    --def: #2f6fb3;  --def-bg: #eef4fb;
+    --prop: #2e8a57; --prop-bg: #edf7f1;
+    --meth: #7a4fb0; --meth-bg: #f4effa;
+    --piege: #c0392b; --piege-bg: #fdf0ee;
+    --ex: #b7791f;   --ex-bg: #fdf6e8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 11pt/1.5 "Segoe UI", "Noto Sans", "Noto Naskh Arabic", "Amiri", Arial, sans-serif; }
+  header.titre { border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin-bottom: 12px; }
+  header.titre .matiere { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  header.titre h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.2; }
+  header.titre .sous { color: var(--muted); font-size: 9.5pt; }
+  h2 { font-size: 13.5pt; margin: 16px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-inline-start: 20px; }
+  .boite { border-inline-start: 4px solid; border-radius: 4px; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+  .boite > .etiquette { font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 2px; }
+  .boite > .etiquette .katex { text-transform: none; letter-spacing: 0; }
+  .definition { border-color: var(--def);   background: var(--def-bg); }   .definition > .etiquette { color: var(--def); }
+  .propriete  { border-color: var(--prop);  background: var(--prop-bg); }  .propriete  > .etiquette { color: var(--prop); }
+  .methode    { border-color: var(--meth);  background: var(--meth-bg); }  .methode    > .etiquette { color: var(--meth); }
+  .piege      { border-color: var(--piege); background: var(--piege-bg); } .piege      > .etiquette { color: var(--piege); }
+  .exemple    { border-color: var(--ex);    background: var(--ex-bg); }    .exemple    > .etiquette { color: var(--ex); }
+  figure { margin: 8px 0; text-align: center; break-inside: avoid; }
+  figure img, figure svg { max-width: 100%; height: auto; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: start; vertical-align: top; }
+  th { background: #f3f5f9; }
+  .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  pre.code { background: #f6f8fa; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; direction: ltr; text-align: left; }
+  pre.mermaid { text-align: center; background: none; border: 0; }
+  .katex-display { margin: 6px 0; }
+  .autotest ol li { margin-bottom: 4px; }
+  .saut-page { break-before: page; }
+  .pts { float: inline-end; color: var(--muted); font-size: 9.5pt; margin-inline-start: 8px; }
+  .schema { display: block; margin: 0 auto; }
+  footer.pied { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+  [dir="rtl"] body { font-size: 12pt; }
+</style>
+</head>
+<body>
+<style>
+  body { font-size: 10.5pt; }
+  .entete { display: grid; grid-template-columns: 1fr 1.3fr 1fr; border: 1.5px solid var(--ink); margin-bottom: 8px; font-size: 10pt; }
+  .entete div { padding: 5px 8px; border-inline-end: 1px solid var(--ink); }
+  .entete div:last-child { border: 0; }
+  h2 { display: flex; justify-content: space-between; }
+  pre.code { font-size: 8pt; line-height: 1.22; margin: 4px 0; break-inside: auto; }
+  table td, table th { padding: 3px 6px; }
+  .consigne { border: 1.5px solid var(--ink); padding: 6px 10px; margin: 6px 0; font-size: 10pt; }
+  ol.taches > li { margin-bottom: 4px; }
+</style>
+<div class="entete">
+  <div>Institut de Médenine<br>Classe : 4 SI 2</div>
+  <div style="text-align:center"><b>Devoir de contrôle N° 1 — Épreuve pratique (niveau 3)</b><br>Algorithmique et programmation (Python)</div>
+  <div>Durée : 1 heure<br>Barème : sur 20</div>
+</div>
+<p style="font-size:9pt;color:var(--muted);margin:0 0 6px">Sujet d'entraînement inédit, niveau 3 (après « Concours » et « Ventes ») : découpage d'une ligne à 4 champs, mise à jour de deux enregistrements par ligne, tri à trois critères, deux fichiers produits à partir d'un fichier binaire. Consignes de sauvegarde à confirmer avec ton professeur. Corrigé à partir de la page 3.</p>
+
+<main>
+  <div class="consigne"><b>Important :</b>
+    <ol>
+      <li>Dans le dossier <code>C:\DC1</code>, créez un dossier de travail portant votre <b>nom et prénom</b> ; enregistrez-y votre programme sous le nom <code>championnat.py</code>, au fur et à mesure.</li>
+      <li>Les fichiers <code>matchs.txt</code>, <code>classement.dat</code>, <code>qualifies.txt</code> et <code>elimines.dat</code> sont créés dans ce même dossier.</li>
+      <li>Solution <b>modulaire</b>, conventions algorithmiques : pas de <code>break</code>, <code>split()</code>, <code>sort()</code>, <code>sorted()</code>, ni <code>in</code> pour chercher dans le tableau.</li>
+    </ol>
+  </div>
+
+  <h2>Problème <span class="pts">(20 points)</span></h2>
+  <p>On veut établir le classement d'un mini-championnat de football. Les résultats des matchs sont saisis puis enregistrés dans le fichier texte <b><code>matchs.txt</code></b>, un match par ligne, sous la forme <code>equipe1;equipe2;buts1;buts2</code>. Exemple : <code>EST;CA;2;1</code> signifie que EST a battu CA 2 à 1.</p>
+  <ul>
+    <li>Nom d'une équipe : de <b>2 à 5 lettres majuscules</b> ; les deux équipes d'un match sont <b>différentes</b>.</li>
+    <li>Nombre de buts : entier entre <b>0 et 20</b>.</li>
+    <li>Points : <b>3</b> pour une victoire, <b>1</b> pour un match nul, <b>0</b> pour une défaite.</li>
+  </ul>
+  <p>Chaque équipe est représentée par un enregistrement <b>Equipe</b> : <code>nom</code>, <code>pts</code> (points), <code>bp</code> (buts marqués), <code>bc</code> (buts encaissés). La <b>différence de buts</b> est <code>bp − bc</code>.</p>
+
+  <p><b>Travail demandé :</b> écrire un programme Python qui permet de :</p>
+  <ol class="taches">
+    <li>saisir un entier <code>n</code> (3 ≤ n ≤ 30) puis les résultats de <code>n</code> matchs avec les contrôles ci-dessus, et les enregistrer dans <code>matchs.txt</code> ;</li>
+    <li>lire <code>matchs.txt</code> et remplir un tableau <code>T</code> d'enregistrements Equipe : <b>chaque ligne met à jour deux équipes</b> (on ajoute une équipe au tableau la première fois qu'on la rencontre) ;</li>
+    <li>trier <code>T</code> par <b>tri à bulles</b> selon : les <b>points</b> (décroissant), puis en cas d'égalité la <b>différence de buts</b> (décroissant), puis le <b>nom</b> (ordre alphabétique) ;</li>
+    <li>enregistrer le classement dans le fichier binaire <b><code>classement.dat</code></b> ;</li>
+    <li>en parcourant <b>uniquement</b> <code>classement.dat</code> : écrire les <b>2 premières</b> équipes dans le fichier texte <b><code>qualifies.txt</code></b> (lignes <code>rang-nom-points</code>) et copier les autres dans le fichier binaire <b><code>elimines.dat</code></b> ;</li>
+    <li>afficher le contenu de <code>qualifies.txt</code>, puis les équipes éliminées (nom, points, différence) et leur nombre.</li>
+  </ol>
+
+  <div class="deux-col">
+    <div>
+      <p><b>Exemple</b> : <code>matchs.txt</code> (n = 6)</p>
+<pre class="code">EST;CA;2;1
+CSS;ESS;0;0
+CA;CSS;3;1
+ESS;EST;1;1
+EST;CSS;0;2
+CA;ESS;1;0</pre>
+      <table>
+        <tr><th>Équipe</th><th>pts</th><th>bp</th><th>bc</th><th>diff.</th></tr>
+        <tr><td>CA</td><td>6</td><td>5</td><td>3</td><td>+2</td></tr>
+        <tr><td>CSS</td><td>4</td><td>3</td><td>3</td><td>0</td></tr>
+        <tr><td>EST</td><td>4</td><td>3</td><td>4</td><td>−1</td></tr>
+        <tr><td>ESS</td><td>2</td><td>1</td><td>2</td><td>−1</td></tr>
+      </table>
+    </div>
+    <div>
+      <p><code>qualifies.txt</code> obtenu :</p>
+<pre class="code">1-CA-6
+2-CSS-4</pre>
+      <p>CSS et EST ont 4 points : CSS est devant grâce à sa différence de buts (0 &gt; −1).</p>
+      <p>Affichage des éliminés :</p>
+<pre class="code">EST 4 pts -1
+ESS 2 pts -1
+Nombre d'équipes éliminées : 2</pre>
+    </div>
+  </div>
+
+  <h2>Grille d'évaluation</h2>
+  <table>
+    <tr><th>Tâche</th><th style="width:14%">Points</th></tr>
+    <tr><td>Programme principal, déclaration de <code>T</code>, modularité, exécution</td><td>2</td></tr>
+    <tr><td>Saisie contrôlée (noms, équipes différentes, buts) et création de <code>matchs.txt</code></td><td>3</td></tr>
+    <tr><td>Lecture ligne par ligne et extraction des 4 champs (fonction d'extraction conseillée)</td><td>3</td></tr>
+    <tr><td>Recherche / ajout d'une équipe et mise à jour (points, buts) pour les deux équipes</td><td>3</td></tr>
+    <tr><td>Tri à bulles à trois critères</td><td>4</td></tr>
+    <tr><td>Création de <code>classement.dat</code></td><td>1</td></tr>
+    <tr><td><code>qualifies.txt</code> + <code>elimines.dat</code> depuis le binaire (rang, fin de fichier)</td><td>2,5</td></tr>
+    <tr><td>Affichages (fichier texte, fichier binaire + nombre)</td><td>1,5</td></tr>
+    <tr><th>Total</th><th>20</th></tr>
+  </table>
+
+  <div class="saut-page">
+  <h2>Corrigé — programme complet <span class="pts">(testé avec l'exemple)</span></h2>
+  <div class="boite methode"><span class="etiquette">Les idées clés</span>
+    <ul>
+      <li><b><code>Champ(ch, k)</code></b> : on saute <code>k − 1</code> séparateurs en gardant le <b>reste</b>, puis on coupe au <code>;</code> suivant (ou on garde tout s'il n'y en a plus). Une seule fonction pour les 4 champs.</li>
+      <li><b><code>Mettre_a_jour</code></b> est appelée <b>deux fois par ligne</b> : pour l'équipe 1 avec <code>(b1, b2)</code> et pour l'équipe 2 avec <code>(b2, b1)</code>. Elle retourne le nouveau nombre d'équipes. Ici <code>Position</code> renvoie <code>nb</code> si l'équipe est absente (on l'ajoute justement à l'indice <code>nb</code>).</li>
+      <li><b>Nouvelle équipe</b> : un nouveau <code>dict</code> avec <code>pts</code>, <code>bp</code>, <code>bc</code> à 0 (jamais <code>T[nb]["nom"] = …</code> sur <code>array([dict()] * 60)</code>).</li>
+      <li><b>Trois critères</b> : tout est dans <code>Avant(a, b)</code> ; le tri à bulles permute quand <code>Avant(T[i + 1], T[i])</code>.</li>
+      <li><b>Séparer</b> : un compteur <code>rang</code> pendant la lecture du binaire ; trois fichiers ouverts, trois fermés.</li>
+    </ul>
+  </div>
+<pre class="code">from numpy import array
+from pickle import load, dump
+
+def Nom_valide(ch):
+    ok = 2 &lt;= len(ch) &lt;= 5
+    i = 0
+    while ok and i &lt; len(ch):
+        ok = &quot;A&quot; &lt;= ch[i] &lt;= &quot;Z&quot;
+        i = i + 1
+    return ok
+
+def Saisir(nf):
+    n = int(input(&quot;Nombre de matchs : &quot;))
+    while not (3 &lt;= n &lt;= 30):
+        n = int(input(&quot;Nombre de matchs : &quot;))
+    f = open(nf, &quot;w&quot;)
+    for i in range(n):
+        e1 = input(&quot;Equipe 1 : &quot;)
+        while not Nom_valide(e1):
+            e1 = input(&quot;Equipe 1 : &quot;)
+        e2 = input(&quot;Equipe 2 : &quot;)
+        while not (Nom_valide(e2) and e2 != e1):
+            e2 = input(&quot;Equipe 2 : &quot;)
+        b1 = int(input(&quot;Buts equipe 1 : &quot;))
+        while not (0 &lt;= b1 &lt;= 20):
+            b1 = int(input(&quot;Buts equipe 1 : &quot;))
+        b2 = int(input(&quot;Buts equipe 2 : &quot;))
+        while not (0 &lt;= b2 &lt;= 20):
+            b2 = int(input(&quot;Buts equipe 2 : &quot;))
+        f.write(e1 + &quot;;&quot; + e2 + &quot;;&quot; + str(b1) + &quot;;&quot; + str(b2) + &quot;\n&quot;)
+    f.close()
+
+def Champ(ch, k):
+    # retourne le k-ième champ (k = 1, 2, ...) de ch, les champs étant séparés par &quot;;&quot;
+    for i in range(k - 1):
+        p = ch.find(&quot;;&quot;)
+        ch = ch[p + 1:len(ch)]
+    p = ch.find(&quot;;&quot;)
+    if p == -1:
+        res = ch
+    else:
+        res = ch[0:p]
+    return res
+
+def Position(T, nb, nom):
+    i = 0
+    while i &lt; nb and T[i][&quot;nom&quot;] != nom:
+        i = i + 1
+    return i
+
+def Mettre_a_jour(T, nb, nom, bp, bc):
+    # met à jour l&#x27;équipe nom (en l&#x27;ajoutant si besoin) et retourne le nouveau nb
+    k = Position(T, nb, nom)
+    if k == nb:
+        e = dict(nom=str, pts=int, bp=int, bc=int)
+        e[&quot;nom&quot;] = nom
+        e[&quot;pts&quot;] = 0
+        e[&quot;bp&quot;] = 0
+        e[&quot;bc&quot;] = 0
+        T[nb] = e
+        nb = nb + 1
+    if bp &gt; bc:
+        T[k][&quot;pts&quot;] = T[k][&quot;pts&quot;] + 3
+    elif bp == bc:
+        T[k][&quot;pts&quot;] = T[k][&quot;pts&quot;] + 1
+    T[k][&quot;bp&quot;] = T[k][&quot;bp&quot;] + bp
+    T[k][&quot;bc&quot;] = T[k][&quot;bc&quot;] + bc
+    return nb
+
+def Classer(nf, T):
+    f = open(nf, &quot;r&quot;)
+    nb = 0
+    ligne = f.readline()
+    while ligne != &quot;&quot;:
+        ligne = ligne[0:len(ligne) - 1]
+        e1 = Champ(ligne, 1)
+        e2 = Champ(ligne, 2)
+        b1 = int(Champ(ligne, 3))
+        b2 = int(Champ(ligne, 4))
+        nb = Mettre_a_jour(T, nb, e1, b1, b2)
+        nb = Mettre_a_jour(T, nb, e2, b2, b1)
+        ligne = f.readline()
+    f.close()
+    return nb
+
+def Avant(a, b):
+    da = a[&quot;bp&quot;] - a[&quot;bc&quot;]
+    db = b[&quot;bp&quot;] - b[&quot;bc&quot;]
+    return (a[&quot;pts&quot;] &gt; b[&quot;pts&quot;]) or (a[&quot;pts&quot;] == b[&quot;pts&quot;] and da &gt; db) or (a[&quot;pts&quot;] == b[&quot;pts&quot;] and da == db and a[&quot;nom&quot;] &lt; b[&quot;nom&quot;])
+
+def Trier(T, nb):
+    permut = True
+    while permut:
+        permut = False
+        for i in range(nb - 1):
+            if Avant(T[i + 1], T[i]):
+                aux = T[i]
+                T[i] = T[i + 1]
+                T[i + 1] = aux
+                permut = True
+        nb = nb - 1
+
+def Sauver(T, nb, nf):
+    f = open(nf, &quot;wb&quot;)
+    for i in range(nb):
+        dump(T[i], f)
+    f.close()
+
+def Separer(nf, nf_q, nf_e, q):
+    f = open(nf, &quot;rb&quot;)
+    fq = open(nf_q, &quot;w&quot;)
+    fe = open(nf_e, &quot;wb&quot;)
+    rang = 0
+    fin = False
+    while not fin:
+        try:
+            e = load(f)
+            rang = rang + 1
+            if rang &lt;= q:
+                fq.write(str(rang) + &quot;-&quot; + e[&quot;nom&quot;] + &quot;-&quot; + str(e[&quot;pts&quot;]) + &quot;\n&quot;)
+            else:
+                dump(e, fe)
+        except:
+            fin = True
+    f.close()
+    fq.close()
+    fe.close()
+
+def Afficher_txt(nf):
+    f = open(nf, &quot;r&quot;)
+    print(f.read(), end=&quot;&quot;)
+    f.close()
+
+def Afficher_bin(nf):
+    f = open(nf, &quot;rb&quot;)
+    nb = 0
+    fin = False
+    while not fin:
+        try:
+            e = load(f)
+            print(e[&quot;nom&quot;], e[&quot;pts&quot;], &quot;pts&quot;, e[&quot;bp&quot;] - e[&quot;bc&quot;])
+            nb = nb + 1
+        except:
+            fin = True
+    f.close()
+    print(&quot;Nombre d&#x27;équipes éliminées :&quot;, nb)
+
+# Programme principal
+T = array([dict()] * 60)
+Saisir(&quot;matchs.txt&quot;)
+nb = Classer(&quot;matchs.txt&quot;, T)
+Trier(T, nb)
+Sauver(T, nb, &quot;classement.dat&quot;)
+Separer(&quot;classement.dat&quot;, &quot;qualifies.txt&quot;, &quot;elimines.dat&quot;, 2)
+Afficher_txt(&quot;qualifies.txt&quot;)
+Afficher_bin(&quot;elimines.dat&quot;)
+</pre>
+  </div>
+</main>
+
+<script>
+  // Signal de fin de rendu pour outils/html_vers_pdf.py (KaTeX + Mermaid + images).
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    try {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+        await mermaid.run({ querySelector: 'pre.mermaid' });
+      }
+    } catch (e) { console.warn('Mermaid indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+    document.title = document.title + ' ';
+  });
+</script>
+</body>
+</html>

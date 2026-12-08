@@ -12,7 +12,7 @@ Corrige ma copie comme un correcteur du bac tunisien, en suivant `CLAUDE.md`.
 - Si je n'envoie que l'énoncé (photo ou texte), résous-le d'abord, puis établis le barème et dis-le.
 
 ## 2. Lire ma copie
-- Photos ou PDF : copie-les dans `sorties/<dossier>/copie/` (ou prends-les dans `copies/`) et lis chaque page comme une image. Transcris ma réponse question par question, en LaTeX, sans la corriger ni la compléter.
+- Photos ou PDF : copie-les dans `sorties/<dossier>/copie/` (ou prends-les dans `copies/`) et lis chaque page comme une image. Transcris ma réponse question par question (formules en LaTeX, algorithmes et code dans des blocs de code, tels que je les ai écrits), sans la corriger ni la compléter.
 - Si un passage est illisible, dis-le et note ce qui est lisible ; ne devine pas en ma faveur ni en ma défaveur.
 
 ## 3. Noter (au 0,25)
@@ -20,12 +20,13 @@ Pour chaque question :
 - points obtenus / points du barème ;
 - ✅ ce qui est juste ; ❌ ce qui est faux ou manque (méthode, justification, unité, chiffres significatifs, lecture graphique) ;
 - réponse modèle rédigée comme une copie de bac (expression littérale → application numérique → unité, résultat encadré ; en physique jamais de nombres complexes ni de $j$).
-Règles du correcteur (`programme/physique_format_bac.md`, `programme/maths_format_bac.md`) :
+Règles du correcteur (`programme/<matière>_format_bac.md`) :
 - résultat juste sans justification → une partie des points seulement ;
 - expression littérale juste + application numérique fausse → points de la méthode ;
 - unité absente ou fausse → −0,25 sur la question ;
 - erreur reportée : si la méthode est juste avec un résultat précédent faux, donne les points de méthode ;
 - une notion hors programme utilisée correctement est acceptée, mais signale-la.
+- algo / STI : un algorithme ou un code juste mais écrit autrement que le corrigé est juste ; teste-le (traduis mon algorithme en Python et exécute-le, exécute mes requêtes SQL sur la base de test) au lieu de le comparer mot à mot. Une erreur de syntaxe qui ne change pas la logique : −0,25 ; un oubli de déclaration (tableau de déclaration, T.D.N.T) : points de déclaration perdus.
 
 ## 4. PDF de correction
 - `sorties/<dossier>/correction.html` → `correction.pdf` (à partir de `outils/modele_sujet.html`, en-tête « CORRECTION DE COPIE ») :

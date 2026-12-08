@@ -8,6 +8,9 @@
   - Graphes : PNG produit par outils/graphe_quadrille.py, inséré avec <figure><img src="img/....png"></figure>.
   - Schémas (circuits, montages) : SVG dans la page.
   - Corrigé : <div class="rep"> pour une réponse, <span class="note">0,5</span> pour les points.
+  - Algo / STI : code dans <pre class="code"> (Python, HTML, CSS, JS, PHP, SQL), algorithme dans <pre class="code algo">,
+    tableau de déclaration des objets dans <table class="decl">, schéma relationnel avec <span class="cp"> (clé primaire) et <span class="ce"> (clé étrangère).
+    Dans un <pre>, échapper < et > (&lt; &gt;). Les variables PHP ($x) seulement dans <pre> ou <code> : KaTeX ignore ces balises, pas le texte normal.
   - Le rendu est vérifié (lire le PDF) avant de le donner.
 -->
 <html lang="fr">
@@ -34,6 +37,14 @@
   ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
   ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
   ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
   ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
   ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
   ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
@@ -51,12 +62,25 @@
   .fin { text-align: center; font-weight: 700; margin-top: 14px; }
   /* Corrigé */
   .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  p:has(+ .rep) { break-after: avoid; }   /* le numéro de question reste avec sa réponse */
   .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
   .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
   table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
   table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
   table.bareme th { background: #eef2f7; }
   .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  .ligne { border-bottom: 1px dotted #777; height: 19px; margin: 0 0 2px; }   /* zone de réponse sur le sujet (STI) : répéter la div */
+  td.vide { min-width: 50px; }
   footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
 </style>
 </head>

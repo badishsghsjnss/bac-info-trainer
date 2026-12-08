@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>STI — requêtes SQL — sujet</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  p:has(+ .rep) { break-after: avoid; }   /* le numéro de question reste avec sa réponse */
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  .ligne { border-bottom: 1px dotted #777; height: 19px; margin: 0 0 2px; }   /* zone de réponse sur le sujet (STI) : répéter la div */
+  td.vide { min-width: 50px; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">EXERCICE D'ENTRAÎNEMENT — TYPE BAC</td></tr>
+  <tr><td>Épreuve : <b>STI</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Chapitre : <b>Gestion de la base de données (SQL)</b> · Niveau <b>2</b></td></tr>
+  <tr><td colspan="3">Durée conseillée : <b>40 min</b> &nbsp;·&nbsp; Total : <b>6 points</b> &nbsp;·&nbsp; Répondre sur le sujet. L'énoncé de la base est à la page 3.</td></tr>
+</table>
+<div class="mention">Exercice inédit d'entraînement, rédigé sur le modèle des sujets officiels — ce n'est pas un sujet officiel.</div>
+
+<main>
+  <h2 class="exo">Exercice — Gestion de la base de données <span class="pts-exo">(6 points)</span></h2>
+  <p>En se référant à la représentation graphique de la base de données « Gestion_Bibliotheque » et au tableau de description des champs (page 3), répondre aux questions suivantes.</p>
+
+  <ol class="q">
+    <li>Compléter le tableau ci-dessous en mettant une croix (X) dans la colonne « Vrai » si la règle de gestion est vérifiée par la structure de la base, ou dans la colonne « Faux » dans le cas contraire. <span class="pts">(1 pt)</span>
+      <table class="bd">
+        <tr><th>Règle de gestion</th><th>Vrai</th><th>Faux</th></tr>
+        <tr><td>Un livre appartient à une seule catégorie.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Un adhérent peut emprunter le même livre plusieurs fois, à des dates différentes.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Deux adhérents peuvent avoir le même numéro de téléphone.</td><td class="vide"></td><td class="vide"></td></tr>
+        <tr><td>Un emprunt (une ligne de la table « Emprunt ») peut concerner plusieurs livres.</td><td class="vide"></td><td class="vide"></td></tr>
+      </table>
+    </li>
+    <li>Soit la liste des rôles suivante :
+      <ol class="sq">
+        <li>Supprimer les emprunts dont le livre n'a pas encore été rendu.</li>
+        <li>Ajouter un champ « email » à la table « Adherent ».</li>
+        <li>Afficher le nombre de livres de la catégorie de libellé « C02 ».</li>
+        <li>Supprimer les emprunts dont le livre a été rendu.</li>
+        <li>Ajouter une contrainte de domaine sur le champ « annee » de la table « Livre ».</li>
+        <li>Afficher le nombre de livres de la catégorie de code « C02 ».</li>
+      </ol>
+      Pour chacune des requêtes suivantes, compléter la colonne « Réponse » par la lettre correspondant à son rôle. <span class="pts">(1 pt)</span>
+      <table class="bd">
+        <tr><th>Requête</th><th>Réponse</th></tr>
+        <tr><td><code>ALTER TABLE Adherent ADD email VARCHAR(50) ;</code></td><td class="vide"></td></tr>
+        <tr><td><code>DELETE FROM Emprunt WHERE dateRet IS NOT NULL ;</code></td><td class="vide"></td></tr>
+        <tr><td><code>SELECT COUNT(*) FROM Livre WHERE idCat = 'C02' ;</code></td><td class="vide"></td></tr>
+        <tr><td><code>ALTER TABLE Livre ADD CHECK (annee &gt; 1900) ;</code></td><td class="vide"></td></tr>
+      </table>
+    </li>
+    <li>Écrire en SQL les requêtes permettant de répondre aux questions suivantes :
+      <ol class="sq">
+        <li>Quels sont les livres parus entre 2015 et 2020, triés par année de parution croissante ? On affichera les champs « idLiv », « titre » et « annee ». <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+        <li>Quels sont les adhérents habitant à Sfax dont le nom commence par la lettre « B » ? On affichera les champs « idAd », « nomAd » et « prenomAd ». <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+        <li>Quels sont les livres de la catégorie de libellé « Roman » ? On affichera les champs « titre » et « annee ». <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+        <li>Quel est le nombre d'emprunts effectués par chaque adhérent ? On affichera les champs « idAd » et « nomAd » ainsi que le nombre d'emprunts. <span class="pts">(0,75 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+        <li>Quels sont les livres qui n'ont jamais été empruntés ? On affichera les champs « idLiv » et « titre ». <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+        <li>L'adhérent « A003 » rend aujourd'hui le livre « L007 » qu'il a emprunté le 20/11/2026. Comment enregistrer ce retour ? <span class="pts">(0,5 pt)</span>
+          <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div></li>
+      </ol>
+    </li>
+    <li>La bibliothèque veut mémoriser les auteurs de chaque livre en respectant les règles de gestion suivantes :
+      <ul>
+        <li>R1 : un livre peut être écrit par plusieurs auteurs ;</li>
+        <li>R2 : un auteur peut écrire plusieurs livres ;</li>
+        <li>R3 : pour chaque auteur d'un livre, on mémorise son rôle (auteur principal, co-auteur ou traducteur).</li>
+      </ul>
+      Proposer la représentation textuelle de toute nouvelle table nécessaire, en indiquant la clé primaire et la (les) clé(s) étrangère(s). Un auteur est décrit par un identifiant, un nom et un prénom. <span class="pts">(0,75 pt)</span>
+      <div class="ligne"></div><div class="ligne"></div><div class="ligne"></div>
+    </li>
+  </ol>
+
+  <div class="saut-page"></div>
+  <table class="entete"><tr><td class="gros">Énoncé de la base de données « Gestion_Bibliotheque »</td></tr></table>
+  <p>La bibliothèque municipale d'une ville gère ses prêts de livres à l'aide d'une base de données simplifiée. Chaque livre appartient à une catégorie (roman, sciences, poésie…). Les adhérents empruntent des livres ; à chaque emprunt on mémorise sa date et, au retour du livre, la date de retour.</p>
+  <figure><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="12">
+<rect x="15" y="10" width="130" height="62" fill="#fff" stroke="#111"/>
+<rect x="15" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="80.0" y="25" text-anchor="middle" font-weight="bold">Categorie</text>
+<text x="25" y="46" text-decoration="underline">idCat</text>
+<text x="25" y="66">libCat</text>
+<rect x="195" y="10" width="130" height="102" fill="#fff" stroke="#111"/>
+<rect x="195" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="260.0" y="25" text-anchor="middle" font-weight="bold">Livre</text>
+<text x="205" y="46" text-decoration="underline">idLiv</text>
+<text x="205" y="66">titre</text>
+<text x="205" y="86">annee</text>
+<text x="205" y="106">idCat#</text>
+<rect x="375" y="10" width="130" height="102" fill="#fff" stroke="#111"/>
+<rect x="375" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="440.0" y="25" text-anchor="middle" font-weight="bold">Emprunt</text>
+<text x="385" y="46" text-decoration="underline">idAd#</text>
+<text x="385" y="66" text-decoration="underline">idLiv#</text>
+<text x="385" y="86" text-decoration="underline">dateEmp</text>
+<text x="385" y="106">dateRet</text>
+<rect x="555" y="10" width="130" height="122" fill="#fff" stroke="#111"/>
+<rect x="555" y="10" width="130" height="22" fill="#eef2f7" stroke="#111"/>
+<text x="620.0" y="25" text-anchor="middle" font-weight="bold">Adherent</text>
+<text x="565" y="46" text-decoration="underline">idAd</text>
+<text x="565" y="66">nomAd</text>
+<text x="565" y="86">prenomAd</text>
+<text x="565" y="106">villeAd</text>
+<text x="565" y="126">telAd</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="145,42 170,42 170,102 195,102"/>
+<text x="149" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="181" y="97" fill="#2f6fb3" font-weight="bold">∞</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="325,42 350,42 350,62 375,62"/>
+<text x="329" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+<text x="361" y="57" fill="#2f6fb3" font-weight="bold">∞</text>
+<polyline fill="none" stroke="#2f6fb3" stroke-width="1.4" points="505,42 555,42"/>
+<text x="508" y="37" fill="#2f6fb3" font-weight="bold">∞</text>
+<text x="545" y="37" fill="#2f6fb3" font-weight="bold">1</text>
+</svg><figcaption>Représentation graphique de la base « Gestion_Bibliotheque »</figcaption></figure>
+  <table class="bd" style="margin:6px auto">
+    <tr><th>Champ</th><th>Description</th><th>Type et propriété(s)</th></tr>
+    <tr><td>idCat</td><td>Code d'une catégorie</td><td>Chaîne de 3 caractères</td></tr>
+    <tr><td>libCat</td><td>Libellé d'une catégorie</td><td>Chaîne de 30 caractères et unique</td></tr>
+    <tr><td>idLiv</td><td>Code d'un livre</td><td>Chaîne de 4 caractères</td></tr>
+    <tr><td>titre</td><td>Titre d'un livre</td><td>Chaîne de 60 caractères</td></tr>
+    <tr><td>annee</td><td>Année de parution d'un livre</td><td>Entier supérieur à 1900</td></tr>
+    <tr><td>idAd</td><td>Code d'un adhérent</td><td>Chaîne de 4 caractères</td></tr>
+    <tr><td>nomAd, prenomAd</td><td>Nom et prénom d'un adhérent</td><td>Chaîne de 30 caractères</td></tr>
+    <tr><td>villeAd</td><td>Ville d'un adhérent</td><td>Chaîne de 30 caractères</td></tr>
+    <tr><td>telAd</td><td>Téléphone d'un adhérent</td><td>Chaîne de 8 caractères et unique</td></tr>
+    <tr><td>dateEmp</td><td>Date d'un emprunt</td><td>Date</td></tr>
+    <tr><td>dateRet</td><td>Date de retour du livre (vide tant que le livre n'est pas rendu)</td><td>Date</td></tr>
+  </table>
+</main>
+
+<footer class="pied">Modèle : Bac 2025 principale, STI, Partie A (Exercices 1 à 4) et Bac 2026 principale, STI, Exercice 3 · Cours : Taki — Gestion de données, Annexe SQL · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

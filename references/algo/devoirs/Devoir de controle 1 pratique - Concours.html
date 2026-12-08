@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Fiche — Devoir de contrôle pratique algo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee8; --paper: #ffffff;
+    --def: #2f6fb3;  --def-bg: #eef4fb;
+    --prop: #2e8a57; --prop-bg: #edf7f1;
+    --meth: #7a4fb0; --meth-bg: #f4effa;
+    --piege: #c0392b; --piege-bg: #fdf0ee;
+    --ex: #b7791f;   --ex-bg: #fdf6e8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 11pt/1.5 "Segoe UI", "Noto Sans", "Noto Naskh Arabic", "Amiri", Arial, sans-serif; }
+  header.titre { border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin-bottom: 12px; }
+  header.titre .matiere { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  header.titre h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.2; }
+  header.titre .sous { color: var(--muted); font-size: 9.5pt; }
+  h2 { font-size: 13.5pt; margin: 16px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-inline-start: 20px; }
+  .boite { border-inline-start: 4px solid; border-radius: 4px; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+  .boite > .etiquette { font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 2px; }
+  .boite > .etiquette .katex { text-transform: none; letter-spacing: 0; }
+  .definition { border-color: var(--def);   background: var(--def-bg); }   .definition > .etiquette { color: var(--def); }
+  .propriete  { border-color: var(--prop);  background: var(--prop-bg); }  .propriete  > .etiquette { color: var(--prop); }
+  .methode    { border-color: var(--meth);  background: var(--meth-bg); }  .methode    > .etiquette { color: var(--meth); }
+  .piege      { border-color: var(--piege); background: var(--piege-bg); } .piege      > .etiquette { color: var(--piege); }
+  .exemple    { border-color: var(--ex);    background: var(--ex-bg); }    .exemple    > .etiquette { color: var(--ex); }
+  figure { margin: 8px 0; text-align: center; break-inside: avoid; }
+  figure img, figure svg { max-width: 100%; height: auto; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: start; vertical-align: top; }
+  th { background: #f3f5f9; }
+  .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  pre.code { background: #f6f8fa; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; direction: ltr; text-align: left; }
+  pre.mermaid { text-align: center; background: none; border: 0; }
+  .katex-display { margin: 6px 0; }
+  .autotest ol li { margin-bottom: 4px; }
+  .saut-page { break-before: page; }
+  .pts { float: inline-end; color: var(--muted); font-size: 9.5pt; margin-inline-start: 8px; }
+  .schema { display: block; margin: 0 auto; }
+  footer.pied { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+  [dir="rtl"] body { font-size: 12pt; }
+</style>
+</head>
+<body>
+<style>
+  body { font-size: 10.5pt; }
+  .entete { display: grid; grid-template-columns: 1fr 1.3fr 1fr; border: 1.5px solid var(--ink); margin-bottom: 8px; font-size: 10pt; }
+  .entete div { padding: 5px 8px; border-inline-end: 1px solid var(--ink); }
+  .entete div:last-child { border: 0; }
+  h2 { display: flex; justify-content: space-between; }
+  pre.code { font-size: 8.3pt; line-height:1.3; margin: 4px 0; }
+  table td, table th { padding: 3px 6px; }
+  .consigne { border: 1.5px solid var(--ink); padding: 6px 10px; margin: 6px 0; font-size: 10pt; }
+  ol.taches > li { margin-bottom: 4px; }
+</style>
+<div class="entete">
+  <div>Institut de Médenine<br>Classe : 4 SI 2</div>
+  <div style="text-align:center"><b>Devoir de contrôle N° 1 — Épreuve pratique</b><br>Algorithmique et programmation (Python)</div>
+  <div>Durée : 1 heure<br>Coefficient / barème : sur 20</div>
+</div>
+<p style="font-size:9pt;color:var(--muted);margin:0 0 6px">Sujet d'entraînement inédit, au format d'un devoir pratique : un seul problème, réalisé sur machine. Chapitres : fichiers texte et binaires, enregistrements, tri, récursivité. Les consignes de sauvegarde exactes (nom du dossier, du fichier) sont à confirmer avec ton professeur. Corrigé à partir de la page 3.</p>
+
+<main>
+  <div class="consigne"><b>Important :</b>
+    <ol>
+      <li>Dans le dossier <code>C:\DC1</code>, créez un dossier de travail portant votre <b>nom et prénom</b>.</li>
+      <li>Enregistrez votre programme dans ce dossier sous le nom <code>concours.py</code>, <b>au fur et à mesure</b> de votre travail.</li>
+      <li>Les fichiers créés par le programme (<code>candidats.dat</code>, <code>resultat.txt</code>) doivent être dans ce même dossier.</li>
+      <li>La solution doit être <b>modulaire</b> et respecter les conventions algorithmiques (pas de <code>break</code>, pas de fonctions toutes faites pour trier ou inverser).</li>
+    </ol>
+  </div>
+
+  <h2>Problème <span class="pts">(20 points)</span></h2>
+  <p>Pour un concours de programmation, on veut enregistrer les candidats puis publier la liste des admis.</p>
+  <p>Chaque candidat est représenté par un enregistrement formé de trois champs :</p>
+  <ul>
+    <li><code>code</code> : une chaîne de exactement <b>5 chiffres</b> (exemple : <code>"12321"</code>) ;</li>
+    <li><code>nom</code> : une chaîne <b>non vide</b> formée uniquement de lettres et d'espaces ;</li>
+    <li><code>score</code> : un entier compris entre <b>0 et 100</b>.</li>
+  </ul>
+  <p><b>Bonus « code chanceux »</b> : si le code d'un candidat est un <b>palindrome</b> (il se lit de la même façon dans les deux sens, comme <code>12321</code>), son score augmente de <b>5 points</b>, sans dépasser 100. Le test du palindrome doit être fait par une <b>fonction récursive</b>.</p>
+
+  <p><b>Travail demandé :</b> écrire un programme Python qui permet de :</p>
+  <ol class="taches">
+    <li>saisir un entier <code>n</code> (3 ≤ n ≤ 20), puis les données de <code>n</code> candidats avec les contrôles de saisie ci-dessus, et les enregistrer dans le fichier binaire <b><code>candidats.dat</code></b> ;</li>
+    <li>charger les enregistrements de <code>candidats.dat</code> dans un tableau <code>T</code> en appliquant le bonus aux codes palindromes ;</li>
+    <li>trier <code>T</code> par <b>ordre décroissant des scores</b> en utilisant le <b>tri à bulles</b> ;</li>
+    <li>créer le fichier texte <b><code>resultat.txt</code></b> qui contient, pour chaque candidat <b>admis</b> (score ≥ 50), une ligne de la forme <code>rang;nom;score</code> ;</li>
+    <li>afficher le contenu du fichier <code>resultat.txt</code>.</li>
+  </ol>
+
+  <p><b>Exemple</b> : pour <code>n = 5</code> et les candidats suivants :</p>
+  <table style="width:auto">
+    <tr><th>code</th><th>nom</th><th>score saisi</th><th>palindrome ?</th><th>score après bonus</th></tr>
+    <tr><td>12321</td><td>Sami Ben Ali</td><td>48</td><td>oui</td><td>53</td></tr>
+    <tr><td>45678</td><td>Amira</td><td>72</td><td>non</td><td>72</td></tr>
+    <tr><td>90009</td><td>Omar</td><td>97</td><td>oui</td><td>100</td></tr>
+    <tr><td>33333</td><td>Lina</td><td>30</td><td>oui</td><td>35</td></tr>
+    <tr><td>10201</td><td>Youssef</td><td>61</td><td>oui</td><td>66</td></tr>
+  </table>
+  <p>Le fichier <code>resultat.txt</code> contient (Lina n'est pas admise) :</p>
+<pre class="code">1;Omar;100
+2;Amira;72
+3;Youssef;66
+4;Sami Ben Ali;53</pre>
+
+  <h2>Grille d'évaluation <span class="pts"></span></h2>
+  <table>
+    <tr><th>Tâche</th><th style="width:16%">Points</th></tr>
+    <tr><td>Programme principal, déclaration du tableau et modularité (appels corrects, paramètres)</td><td>2</td></tr>
+    <tr><td>Saisie de <code>n</code> et contrôles de saisie (code, nom, score)</td><td>3</td></tr>
+    <tr><td>Création du fichier binaire <code>candidats.dat</code> (ouverture « wb », <code>dump</code>, fermeture)</td><td>3</td></tr>
+    <tr><td>Fonction récursive <code>Palindrome</code> (condition d'arrêt + appel récursif)</td><td>3</td></tr>
+    <tr><td>Chargement du fichier binaire dans <code>T</code> avec le bonus (fin de fichier, compteur)</td><td>3</td></tr>
+    <tr><td>Tri à bulles décroissant sur le champ <code>score</code></td><td>3</td></tr>
+    <tr><td>Création de <code>resultat.txt</code> (admis seulement, format de ligne) et affichage</td><td>3</td></tr>
+    <tr><th>Total</th><th>20</th></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--muted)">En épreuve pratique, une partie de la note vient de l'<b>exécution</b> : un programme qui ne s'exécute pas perd des points même si les idées sont justes. Teste chaque module dès que tu l'as écrit.</p>
+
+  <div class="saut-page">
+  <h2>Corrigé — programme complet <span class="pts">(testé avec l'exemple)</span></h2>
+<pre class="code">from pickle import load, dump
+from numpy import array
+
+def Valide_code(ch):
+    ok = len(ch) == 5
+    i = 0
+    while ok and i &lt; len(ch):
+        ok = &quot;0&quot; &lt;= ch[i] &lt;= &quot;9&quot;
+        i = i + 1
+    return ok
+
+def Valide_nom(ch):
+    ok = ch != &quot;&quot;
+    i = 0
+    while ok and i &lt; len(ch):
+        ok = (&quot;A&quot; &lt;= ch[i].upper() &lt;= &quot;Z&quot;) or ch[i] == &quot; &quot;
+        i = i + 1
+    return ok
+
+def Saisir(nf):
+    n = int(input(&quot;Nombre de candidats : &quot;))
+    while not (3 &lt;= n &lt;= 20):
+        n = int(input(&quot;Nombre de candidats : &quot;))
+    f = open(nf, &quot;wb&quot;)
+    for i in range(n):
+        e = dict(code=str, nom=str, score=int)
+        e[&quot;code&quot;] = input(&quot;Code : &quot;)
+        while not Valide_code(e[&quot;code&quot;]):
+            e[&quot;code&quot;] = input(&quot;Code : &quot;)
+        e[&quot;nom&quot;] = input(&quot;Nom : &quot;)
+        while not Valide_nom(e[&quot;nom&quot;]):
+            e[&quot;nom&quot;] = input(&quot;Nom : &quot;)
+        e[&quot;score&quot;] = int(input(&quot;Score : &quot;))
+        while not (0 &lt;= e[&quot;score&quot;] &lt;= 100):
+            e[&quot;score&quot;] = int(input(&quot;Score : &quot;))
+        dump(e, f)
+    f.close()
+
+def Palindrome(ch):
+    if len(ch) &lt;= 1:
+        return True
+    elif ch[0] != ch[len(ch) - 1]:
+        return False
+    else:
+        return Palindrome(ch[1:len(ch) - 1])
+
+def Charger(nf, T):
+    f = open(nf, &quot;rb&quot;)
+    n = 0
+    fin = False
+    while not fin:
+        try:
+            e = load(f)
+            if Palindrome(e[&quot;code&quot;]):
+                e[&quot;score&quot;] = e[&quot;score&quot;] + 5
+                if e[&quot;score&quot;] &gt; 100:
+                    e[&quot;score&quot;] = 100
+            T[n] = e
+            n = n + 1
+        except:
+            fin = True
+    f.close()
+    return n
+
+def Trier(T, n):
+    echange = True
+    while echange:
+        echange = False
+        for i in range(n - 1):
+            if T[i][&quot;score&quot;] &lt; T[i + 1][&quot;score&quot;]:
+                aux = T[i]
+                T[i] = T[i + 1]
+                T[i + 1] = aux
+                echange = True
+        n = n - 1
+
+def Generer(T, n, nf):
+    f = open(nf, &quot;w&quot;)
+    for i in range(n):
+        if T[i][&quot;score&quot;] &gt;= 50:
+            f.write(str(i + 1) + &quot;;&quot; + T[i][&quot;nom&quot;] + &quot;;&quot; + str(T[i][&quot;score&quot;]) + &quot;\n&quot;)
+    f.close()
+
+def Afficher(nf):
+    f = open(nf, &quot;r&quot;)
+    ligne = f.readline()
+    while ligne != &quot;&quot;:
+        print(ligne, end=&quot;&quot;)
+        ligne = f.readline()
+    f.close()
+
+# Programme principal
+T = array([dict()] * 20)
+Saisir(&quot;candidats.dat&quot;)
+n = Charger(&quot;candidats.dat&quot;, T)
+Trier(T, n)
+Generer(T, n, &quot;resultat.txt&quot;)
+Afficher(&quot;resultat.txt&quot;)
+</pre>
+  <div class="boite methode"><span class="etiquette">Points clés de la correction</span>
+    <ul>
+      <li><b>Palindrome récursif</b> : arrêt si la chaîne a 0 ou 1 caractère (Vrai) ; si le premier et le dernier caractères diffèrent (Faux) ; sinon on recommence sur la chaîne sans ses extrémités <code>ch[1:len(ch) - 1]</code>.</li>
+      <li><b>Bonus</b> appliqué une seule fois, au chargement, puis plafonné à 100.</li>
+      <li><b>Fin du fichier binaire</b> : boucle <code>while not fin</code> avec <code>try / except</code> (convention Taki), jamais une boucle <code>for</code>.</li>
+      <li><b>Tri à bulles décroissant</b> : on permute quand <code>T[i]["score"] &lt; T[i + 1]["score"]</code> ; on s'arrête quand un passage ne fait aucune permutation.</li>
+      <li><b>Rang</b> : <code>i + 1</code> (les indices commencent à 0). Comme le tableau est trié, les admis sont les premiers : les rangs se suivent.</li>
+      <li>Fichier texte : <code>str()</code> pour les nombres, <code>"\n"</code> à la fin de chaque ligne ; à la lecture, la fin du fichier est la chaîne vide.</li>
+    </ul>
+  </div>
+  </div>
+</main>
+
+<script>
+  // Signal de fin de rendu pour outils/html_vers_pdf.py (KaTeX + Mermaid + images).
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    try {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+        await mermaid.run({ querySelector: 'pre.mermaid' });
+      }
+    } catch (e) { console.warn('Mermaid indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+    document.title = document.title + ' ';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>STI — requêtes SQL — corrigé</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  p:has(+ .rep) { break-after: avoid; }   /* le numéro de question reste avec sa réponse */
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  .ligne { border-bottom: 1px dotted #777; height: 19px; margin: 0 0 2px; }   /* zone de réponse sur le sujet (STI) : répéter la div */
+  td.vide { min-width: 50px; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">CORRIGÉ — EXERCICE D'ENTRAÎNEMENT</td></tr>
+  <tr><td>Épreuve : <b>STI</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Gestion de la base de données (SQL) · Niveau 2 · <b>6 points</b></td></tr>
+</table>
+<div class="mention">Corrigé rédigé comme une copie de bac. Les requêtes ont été exécutées sur une base de test. Les points de chaque question sont dans les cases bleues.</div>
+
+<main>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">1</span>
+    <table class="bd">
+      <tr><th>Règle de gestion</th><th>Vrai</th><th>Faux</th><th>Justification</th></tr>
+      <tr><td>Un livre appartient à une seule catégorie.</td><td>X</td><td></td><td><code>Livre</code> contient une seule clé étrangère <code>idCat#</code>.</td></tr>
+      <tr><td>Un adhérent peut emprunter le même livre plusieurs fois, à des dates différentes.</td><td>X</td><td></td><td>La clé primaire de <code>Emprunt</code> est (idAd, idLiv, dateEmp) : la date la rend unique.</td></tr>
+      <tr><td>Deux adhérents peuvent avoir le même numéro de téléphone.</td><td></td><td>X</td><td><code>telAd</code> est unique.</td></tr>
+      <tr><td>Un emprunt peut concerner plusieurs livres.</td><td></td><td>X</td><td>Une ligne de <code>Emprunt</code> contient un seul <code>idLiv#</code>.</td></tr>
+    </table>
+    0,25 par ligne (la justification n'est pas demandée).
+  </div>
+
+  <p><b>2)</b></p>
+  <div class="rep"><span class="note">1</span>
+    <table class="bd">
+      <tr><th>Requête</th><th>Réponse</th></tr>
+      <tr><td><code>ALTER TABLE Adherent ADD email VARCHAR(50) ;</code></td><td><b>b</b></td></tr>
+      <tr><td><code>DELETE FROM Emprunt WHERE dateRet IS NOT NULL ;</code></td><td><b>d</b></td></tr>
+      <tr><td><code>SELECT COUNT(*) FROM Livre WHERE idCat = 'C02' ;</code></td><td><b>f</b> (« C02 » est un code, pas un libellé)</td></tr>
+      <tr><td><code>ALTER TABLE Livre ADD CHECK (annee &gt; 1900) ;</code></td><td><b>e</b></td></tr>
+    </table>
+    0,25 par ligne.
+  </div>
+
+  <p><b>3) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT idLiv, titre, annee
+FROM Livre
+WHERE annee BETWEEN 2015 AND 2020
+ORDER BY annee ;</pre>
+    Condition 0,25 · tri 0,25. <code>annee &gt;= 2015 AND annee &lt;= 2020</code> est accepté.
+  </div>
+
+  <p><b>3) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT idAd, nomAd, prenomAd
+FROM Adherent
+WHERE villeAd = 'Sfax' AND nomAd LIKE 'B%' ;</pre>
+    Ville 0,25 · <code>LIKE 'B%'</code> 0,25.
+  </div>
+
+  <p><b>3) c.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT titre, annee
+FROM Livre L, Categorie C
+WHERE L.idCat = C.idCat AND libCat = 'Roman' ;</pre>
+    Jointure 0,25 · condition sur le libellé 0,25. Avec <code>INNER JOIN Categorie C ON L.idCat = C.idCat</code> : même note.
+  </div>
+
+  <p><b>3) d.</b></p>
+  <div class="rep"><span class="note">0,75</span>
+<pre class="code">SELECT A.idAd, nomAd, COUNT(*)
+FROM Adherent A, Emprunt E
+WHERE A.idAd = E.idAd
+GROUP BY A.idAd, nomAd ;</pre>
+    Jointure 0,25 · <code>COUNT</code> 0,25 · <code>GROUP BY</code> 0,25. Préfixer <code>A.idAd</code> : le champ existe dans les deux tables.
+  </div>
+
+  <p><b>3) e.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">SELECT idLiv, titre
+FROM Livre
+WHERE idLiv NOT IN (SELECT idLiv FROM Emprunt) ;</pre>
+    <code>NOT IN</code> 0,25 · sous-requête 0,25.
+  </div>
+
+  <p><b>3) f.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">UPDATE Emprunt
+SET dateRet = CURDATE()
+WHERE idAd = 'A003' AND idLiv = 'L007' AND dateEmp = '2026-11-20' ;</pre>
+    <code>UPDATE … SET</code> 0,25 · condition complète sur la clé primaire 0,25. <code>dateRet = '2026-12-08'</code> (date du jour écrite) est accepté.
+  </div>
+
+  <p><b>4)</b></p>
+  <div class="rep"><span class="note">0,75</span>
+    Auteur (<span class="cp">idAut</span>, nomAut, prenomAut)<br>
+    Ecrire (<span class="cp ce">idLiv</span>, <span class="cp ce">idAut</span>, role)<br>
+    R1 et R2 donnent une association plusieurs-à-plusieurs entre <code>Livre</code> et <code>Auteur</code> : il faut une table d'association dont la clé primaire est composée des deux clés étrangères ; R3 place le champ <code>role</code> dans cette table.<br>
+    Table Auteur 0,25 · table Ecrire avec clé composée (idLiv#, idAut#) 0,25 · champ role dans Ecrire 0,25.
+  </div>
+
+  <h3 class="partie">Barème</h3>
+  <table class="bareme">
+    <tr><th>Question</th><th>1</th><th>2</th><th>3.a</th><th>3.b</th><th>3.c</th><th>3.d</th><th>3.e</th><th>3.f</th><th>4</th><th>Total</th></tr>
+    <tr><td>Points</td><td>1</td><td>1</td><td>0,5</td><td>0,5</td><td>0,5</td><td>0,75</td><td>0,5</td><td>0,5</td><td>0,75</td><td><b>6</b></td></tr>
+  </table>
+  <div class="hp"><b>Pièges fréquents.</b> Oublier la jointure en c. et d. (produit cartésien) ; mettre <code>nomAd</code> dans le <code>SELECT</code> sans le mettre dans le <code>GROUP BY</code> ; écrire <code>LIKE 'B*'</code> au lieu de <code>'B%'</code> ; en f., oublier <code>dateEmp</code> dans le <code>WHERE</code> (A003 pourrait avoir emprunté L007 plusieurs fois) ; en 4, ajouter <code>idAut#</code> dans <code>Livre</code> (contredit R1).</div>
+</main>
+
+<footer class="pied">Modèle : Bac 2025 principale, STI, Partie A · Requêtes exécutées sur une base SQLite de test (<code>verification_sql.py</code> ; <code>CURDATE()</code> remplacé par <code>date('now')</code>) · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>

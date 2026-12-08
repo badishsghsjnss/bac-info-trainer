@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Fiche — Devoir de contrôle algo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee8; --paper: #ffffff;
+    --def: #2f6fb3;  --def-bg: #eef4fb;
+    --prop: #2e8a57; --prop-bg: #edf7f1;
+    --meth: #7a4fb0; --meth-bg: #f4effa;
+    --piege: #c0392b; --piege-bg: #fdf0ee;
+    --ex: #b7791f;   --ex-bg: #fdf6e8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 11pt/1.5 "Segoe UI", "Noto Sans", "Noto Naskh Arabic", "Amiri", Arial, sans-serif; }
+  header.titre { border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin-bottom: 12px; }
+  header.titre .matiere { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  header.titre h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.2; }
+  header.titre .sous { color: var(--muted); font-size: 9.5pt; }
+  h2 { font-size: 13.5pt; margin: 16px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-inline-start: 20px; }
+  .boite { border-inline-start: 4px solid; border-radius: 4px; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+  .boite > .etiquette { font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 2px; }
+  .boite > .etiquette .katex { text-transform: none; letter-spacing: 0; }
+  .definition { border-color: var(--def);   background: var(--def-bg); }   .definition > .etiquette { color: var(--def); }
+  .propriete  { border-color: var(--prop);  background: var(--prop-bg); }  .propriete  > .etiquette { color: var(--prop); }
+  .methode    { border-color: var(--meth);  background: var(--meth-bg); }  .methode    > .etiquette { color: var(--meth); }
+  .piege      { border-color: var(--piege); background: var(--piege-bg); } .piege      > .etiquette { color: var(--piege); }
+  .exemple    { border-color: var(--ex);    background: var(--ex-bg); }    .exemple    > .etiquette { color: var(--ex); }
+  figure { margin: 8px 0; text-align: center; break-inside: avoid; }
+  figure img, figure svg { max-width: 100%; height: auto; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: start; vertical-align: top; }
+  th { background: #f3f5f9; }
+  .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  pre.code { background: #f6f8fa; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; direction: ltr; text-align: left; }
+  pre.mermaid { text-align: center; background: none; border: 0; }
+  .katex-display { margin: 6px 0; }
+  .autotest ol li { margin-bottom: 4px; }
+  .saut-page { break-before: page; }
+  .pts { float: inline-end; color: var(--muted); font-size: 9.5pt; margin-inline-start: 8px; }
+  .schema { display: block; margin: 0 auto; }
+  footer.pied { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+  [dir="rtl"] body { font-size: 12pt; }
+</style>
+</head>
+<body>
+<style>
+  body { font-size: 10.5pt; }
+  .entete { display: grid; grid-template-columns: 1fr 1.3fr 1fr; border: 1.5px solid var(--ink); margin-bottom: 8px; font-size: 10pt; }
+  .entete div { padding: 5px 8px; border-inline-end: 1px solid var(--ink); }
+  .entete div:last-child { border: 0; }
+  h2 { display: flex; justify-content: space-between; }
+  .q { break-after: avoid; margin: 7px 0 3px; display: flex; justify-content: space-between; gap: 10px; }
+  .q .pts { color: var(--muted); white-space: nowrap; }
+  pre.code { font-size: 9pt; margin: 4px 0; }
+  .corr { font-size: 9.6pt; }
+  .corr p, .corr li { margin: 2px 0; }
+  .corr h3 { margin: 6px 0 2px; }
+  table td, table th { padding: 3px 6px; }
+</style>
+<div class="entete">
+  <div>Institut de Médenine<br>Classe : 4 SI 2</div>
+  <div style="text-align:center"><b>Devoir de contrôle N° 1 (entraînement)</b><br>Algorithmique et programmation</div>
+  <div>Durée : 1 heure<br>Nom : ……………………</div>
+</div>
+<p style="font-size:9pt;color:var(--muted);margin:0 0 6px">Sujet inédit : récursivité, algorithmes de tri, fichiers texte et binaires. Conventions algorithmiques et implémentation Python du programme tunisien (Taki — Conventions algorithmiques). Corrigé aux dernières pages.</p>
+
+<main>
+  <h2>Exercice 1 — Récursivité <span class="pts">(5 points)</span></h2>
+  <p>Soit la fonction suivante :</p>
+<pre class="code">Fonction Inconnu (ch : chaîne) : chaîne
+Début
+    Si Long(ch) ≤ 1 Alors
+        Retourner ch
+    Sinon
+        Retourner Inconnu(Sous_chaine(ch, 1, Long(ch))) + ch[0]
+    FinSi
+Fin</pre>
+  <div class="q"><span>1) Exécuter manuellement <code>Inconnu("bac")</code> en détaillant chaque appel et chaque retour.</span><span class="pts">(1,5 pt)</span></div>
+  <div class="q"><span>2) Déduire le rôle de la fonction <code>Inconnu</code>.</span><span class="pts">(0,5 pt)</span></div>
+  <div class="q"><span>3) Quelle est la condition d'arrêt de cette fonction ? Que se passe-t-il si on la supprime ?</span><span class="pts">(1 pt)</span></div>
+  <div class="q"><span>4) Écrire en Python une fonction <b>récursive</b> <code>Somme_chiffres(n)</code> qui retourne la somme des chiffres d'un entier positif <code>n</code>. Exemple : <code>Somme_chiffres(4075)</code> retourne <code>16</code>.</span><span class="pts">(2 pts)</span></div>
+
+  <h2>Exercice 2 — Algorithmes de tri <span class="pts">(5 points)</span></h2>
+  <p>On considère le tableau <code>T</code> de <code>n = 6</code> entiers :</p>
+  <table style="width:auto"><tr><th>Indice</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>T</th><td>5</td><td>2</td><td>8</td><td>1</td><td>9</td><td>3</td></tr></table>
+  <div class="q"><span>1) Donner le contenu de <code>T</code> après chaque passage (i = 0 à 4) du <b>tri par sélection</b> dans l'ordre croissant.</span><span class="pts">(1,5 pt)</span></div>
+  <div class="q"><span>2) Donner le contenu de <code>T</code> après chaque étape (i = 1 à 5) du <b>tri par insertion</b> dans l'ordre croissant, puis le nombre total de décalages effectués.</span><span class="pts">(1,5 pt)</span></div>
+  <div class="q"><span>3) Écrire l'algorithme d'une procédure <b>récursive</b> <code>Tri_Sel_Rec(@T : Tab ; d : entier ; n : entier)</code> qui trie les éléments de <code>T</code> de l'indice <code>d</code> à <code>n − 1</code> par sélection. Donner l'appel qui trie tout le tableau.</span><span class="pts">(2 pts)</span></div>
+
+  <h2>Problème — Fichiers <span class="pts">(10 points)</span></h2>
+  <p>Un professeur veut classer les élèves de sa classe selon leur note.</p>
+  <ul>
+    <li>Le fichier texte <b>« notes.txt »</b> contient, sur chaque ligne, le nom d'un élève et sa note séparés par « ; ». Exemple : <code>Amine;12.5</code></li>
+    <li>Le fichier binaire <b>« eleves.dat »</b> contient des enregistrements <b>Eleve</b> de trois champs : <code>nom</code> (chaîne), <code>note</code> (réel) et <code>mention</code> (chaîne).</li>
+    <li>La mention est : « TB » si note ≥ 16 ; « B » si 14 ≤ note &lt; 16 ; « AB » si 12 ≤ note &lt; 14 ; « P » si 10 ≤ note &lt; 12 ; « I » sinon.</li>
+  </ul>
+  <p style="break-after:avoid">Le programme principal est le suivant :</p>
+<pre class="code">Algorithme Classement
+Début
+    Saisir("notes.txt")
+    Transferer("notes.txt", "eleves.dat")
+    n ← Charger("eleves.dat", T)
+    Trier(T, n)
+    Classer(T, n, "classement.txt")
+Fin</pre>
+  <div class="q"><span>1) Donner le tableau de déclaration des nouveaux types (TDNT) : <code>Eleve</code> et <code>Tab</code> (tableau de 30 éléments de type Eleve).</span><span class="pts">(0,5 pt)</span></div>
+  <div class="q"><span>2) Écrire en Python la fonction <code>Valide(ch)</code> qui retourne Vrai si <code>ch</code> est une chaîne non vide formée uniquement de lettres alphabétiques.</span><span class="pts">(1 pt)</span></div>
+  <div class="q"><span>3) Écrire en Python la procédure <code>Saisir(nf)</code> qui saisit un entier <code>n</code> (2 ≤ n ≤ 30), puis les noms (valides) et les notes (0 ≤ note ≤ 20) de <code>n</code> élèves, et les enregistre dans le fichier texte <code>nf</code>.</span><span class="pts">(2 pts)</span></div>
+  <div class="q"><span>4) Écrire en Python la procédure <code>Transferer(nf_txt, nf_bin)</code> qui crée le fichier binaire à partir du fichier texte, en calculant la mention de chaque élève (vous pouvez écrire une fonction <code>Mention(note)</code>).</span><span class="pts">(2 pts)</span></div>
+  <div class="q"><span>5) Écrire en Python la fonction <code>Charger(nf_bin, T)</code> qui copie les enregistrements du fichier binaire dans le tableau <code>T</code> et retourne leur nombre.</span><span class="pts">(1,5 pt)</span></div>
+  <div class="q"><span>6) Écrire en Python la procédure <code>Trier(T, n)</code> qui trie <code>T</code> par <b>ordre décroissant des notes</b> en utilisant le <b>tri par insertion</b>.</span><span class="pts">(1,5 pt)</span></div>
+  <div class="q"><span>7) Écrire en Python la procédure <code>Classer(T, n, nf)</code> qui crée le fichier texte <code>nf</code> où chaque ligne contient le rang, le nom, la note et la mention. Exemple de ligne : <code>1-Sara 17.0 TB</code></span><span class="pts">(1,5 pt)</span></div>
+
+  <div class="saut-page corr">
+  <h2>Corrigé <span class="pts">(barème entre parenthèses)</span></h2>
+
+  <h3>Exercice 1</h3>
+  <p><b>1)</b> (1,5) Les appels, puis les retours :</p>
+<pre class="code">Inconnu("bac") = Inconnu("ac") + "b"
+Inconnu("ac")  = Inconnu("c")  + "a"
+Inconnu("c")   = "c"                  ← condition d'arrêt : Long("c") = 1
+Retours : Inconnu("ac") = "c" + "a" = "ca"   puis   Inconnu("bac") = "ca" + "b" = "cab"</pre>
+  <p><b>2)</b> (0,5) <code>Inconnu(ch)</code> retourne la chaîne <code>ch</code> <b>inversée</b> (écrite de droite à gauche).</p>
+  <p><b>3)</b> (1) Condition d'arrêt : <code>Long(ch) ≤ 1</code> (chaîne vide ou d'un seul caractère). Sans elle, la fonction s'appelle sans fin sur des chaînes de plus en plus courtes ; avec la chaîne vide, <code>ch[0]</code> n'existe pas : le programme s'arrête sur une erreur.</p>
+  <p><b>4)</b> (2 : arrêt 0,5 · appel récursif 1 · retour 0,5)</p>
+<pre class="code">def Somme_chiffres(n):
+    if n &lt; 10:
+        return n
+    else:
+        return n % 10 + Somme_chiffres(n // 10)</pre>
+
+  <h3>Exercice 2</h3>
+  <div class="deux-col">
+    <div>
+      <p><b>1)</b> Tri par sélection (0,25 par ligne + 0,25 présentation) :</p>
+      <table>
+        <tr><th>i</th><th>T après le passage</th></tr>
+        <tr><td>0</td><td>1 2 8 5 9 3</td></tr>
+        <tr><td>1</td><td>1 2 8 5 9 3 (pas de permutation)</td></tr>
+        <tr><td>2</td><td>1 2 3 5 9 8</td></tr>
+        <tr><td>3</td><td>1 2 3 5 9 8 (pas de permutation)</td></tr>
+        <tr><td>4</td><td>1 2 3 5 8 9</td></tr>
+      </table>
+    </div>
+    <div>
+      <p><b>2)</b> Tri par insertion (0,25 par ligne + 0,25 décalages) :</p>
+      <table>
+        <tr><th>i</th><th>T après l'étape</th><th>Décalages</th></tr>
+        <tr><td>1</td><td>2 5 8 1 9 3</td><td>1</td></tr>
+        <tr><td>2</td><td>2 5 8 1 9 3</td><td>0</td></tr>
+        <tr><td>3</td><td>1 2 5 8 9 3</td><td>3</td></tr>
+        <tr><td>4</td><td>1 2 5 8 9 3</td><td>0</td></tr>
+        <tr><td>5</td><td>1 2 3 5 8 9</td><td>3</td></tr>
+      </table>
+      <p>Total : <b>7 décalages</b>.</p>
+    </div>
+  </div>
+  <p><b>3)</b> (2 : condition d'arrêt 0,5 · recherche du minimum 0,5 · permutation 0,5 · appel récursif 0,5)</p>
+<pre class="code">Procédure Tri_Sel_Rec(@T : Tab ; d : entier ; n : entier)
+Début
+    Si d &lt; n − 1 Alors
+        ind ← d
+        Pour j de d + 1 à n − 1 Faire
+            Si T[j] &lt; T[ind] Alors
+                ind ← j
+            FinSi
+        FinPour
+        Si ind ≠ d Alors
+            aux ← T[ind]
+            T[ind] ← T[d]
+            T[d] ← aux
+        FinSi
+        Tri_Sel_Rec(T, d + 1, n)
+    FinSi
+Fin
+TDOL : j, ind, aux : entier          Appel : Tri_Sel_Rec(T, 0, n)</pre>
+
+  <h3>Problème</h3>
+  <p><b>1)</b> (0,5) TDNT</p>
+  <table style="width:auto">
+    <tr><th>Type</th></tr>
+    <tr><td><code>Eleve = Enregistrement</code><br>&nbsp;&nbsp;&nbsp;<code>nom : chaîne</code><br>&nbsp;&nbsp;&nbsp;<code>note : réel</code><br>&nbsp;&nbsp;&nbsp;<code>mention : chaîne</code><br><code>Fin</code><br><code>Tab = Tableau de 30 Eleve</code></td></tr>
+  </table>
+  <p><b>2)</b> (1)</p>
+<pre class="code">def Valide(ch):
+    ok = ch != ""
+    i = 0
+    while ok and i &lt; len(ch):
+        ok = "A" &lt;= ch[i].upper() &lt;= "Z"
+        i = i + 1
+    return ok</pre>
+  <p><b>3)</b> (2 : contrôle de n 0,5 · contrôle du nom et de la note 0,5 · ouverture « w » et fermeture 0,5 · écriture de la ligne 0,5)</p>
+<pre class="code">def Saisir(nf):
+    n = int(input("n = "))
+    while not (2 &lt;= n &lt;= 30):
+        n = int(input("n = "))
+    f = open(nf, "w")
+    for i in range(n):
+        nom = input("Nom : ")
+        while not Valide(nom):
+            nom = input("Nom : ")
+        note = float(input("Note : "))
+        while not (0 &lt;= note &lt;= 20):
+            note = float(input("Note : "))
+        f.write(nom + ";" + str(note) + "\n")
+    f.close()</pre>
+  <p><b>4)</b> (2 : Mention 0,5 · lecture ligne par ligne 0,5 · découpage nom / note 0,5 · <code>dump</code> + fermetures 0,5)</p>
+<pre class="code">from pickle import load, dump
+
+def Mention(note):
+    if note &gt;= 16:
+        m = "TB"
+    elif note &gt;= 14:
+        m = "B"
+    elif note &gt;= 12:
+        m = "AB"
+    elif note &gt;= 10:
+        m = "P"
+    else:
+        m = "I"
+    return m
+
+def Transferer(nf_txt, nf_bin):
+    ft = open(nf_txt, "r")
+    fb = open(nf_bin, "wb")
+    ligne = ft.readline()
+    while ligne != "":
+        ligne = ligne.strip("\n")
+        p = ligne.find(";")
+        e = dict(nom=str, note=float, mention=str)
+        e["nom"] = ligne[0:p]
+        e["note"] = float(ligne[p + 1:len(ligne)])
+        e["mention"] = Mention(e["note"])
+        dump(e, fb)
+        ligne = ft.readline()
+    ft.close()
+    fb.close()</pre>
+  <p><b>5)</b> (1,5 : ouverture « rb » 0,25 · boucle jusqu'à la fin du fichier avec <code>try / except</code> 0,75 · compteur et retour 0,5)</p>
+<pre class="code">def Charger(nf_bin, T):
+    fb = open(nf_bin, "rb")
+    n = 0
+    fin = False
+    while not fin:
+        try:
+            T[n] = load(fb)
+            n = n + 1
+        except:
+            fin = True
+    fb.close()
+    return n</pre>
+  <p><b>6)</b> (1,5 : boucle externe 0,25 · décalage avec la condition sur <code>["note"]</code> 1 · insertion 0,25)</p>
+<pre class="code">def Trier(T, n):
+    for i in range(1, n):
+        aux = T[i]
+        j = i
+        while j &gt; 0 and T[j - 1]["note"] &lt; aux["note"]:
+            T[j] = T[j - 1]
+            j = j - 1
+        T[j] = aux</pre>
+  <p><b>7)</b> (1,5 : ouverture « w » et fermeture 0,5 · rang <code>i + 1</code> 0,25 · construction de la ligne avec <code>str()</code> et <code>"\n"</code> 0,75)</p>
+<pre class="code">def Classer(T, n, nf):
+    f = open(nf, "w")
+    for i in range(n):
+        f.write(str(i + 1) + "-" + T[i]["nom"] + " " + str(T[i]["note"]) + " " + T[i]["mention"] + "\n")
+    f.close()</pre>
+  <p>Programme principal en Python : <code>from numpy import array</code>, puis <code>T = array([dict()] * 30)</code> et les appels dans l'ordre de l'algorithme. Test avec « Amine;12.5 », « Sara;17.0 », « Youssef;9.75 », « Lina;14.0 » : le fichier <code>classement.txt</code> contient <code>1-Sara 17.0 TB</code>, <code>2-Lina 14.0 B</code>, <code>3-Amine 12.5 AB</code>, <code>4-Youssef 9.75 I</code>.</p>
+
+  <div class="boite piege"><span class="etiquette">Erreurs qui coûtent des points</span>
+    <ul>
+      <li>Oublier <code>.close()</code>, ou ouvrir un fichier binaire en « r » / « w » au lieu de « rb » / « wb ».</li>
+      <li>Lire un fichier binaire avec une boucle <code>for</code> : on ne connaît pas le nombre d'enregistrements, il faut <code>try / except</code>.</li>
+      <li>Fichier texte : la fin est la chaîne vide <code>""</code> ; enlever le <code>"\n"</code> avant de convertir la note avec <code>float()</code>.</li>
+      <li>Récursivité : toujours une condition d'arrêt, et un appel qui se rapproche de cette condition.</li>
+      <li>Tri décroissant par insertion : la condition de décalage devient <code>T[j-1]["note"] &lt; aux["note"]</code>.</li>
+    </ul>
+  </div>
+  </div>
+</main>
+
+<script>
+  // Signal de fin de rendu pour outils/html_vers_pdf.py (KaTeX + Mermaid + images).
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    try {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+        await mermaid.run({ querySelector: 'pre.mermaid' });
+      }
+    } catch (e) { console.warn('Mermaid indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+    document.title = document.title + ' ';
+  });
+</script>
+</body>
+</html>

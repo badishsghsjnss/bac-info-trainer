@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Algo — récursivité et fichiers — sujet</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">EXERCICE D'ENTRAÎNEMENT — TYPE BAC</td></tr>
+  <tr><td>Épreuve : <b>Algorithmique et programmation</b></td><td>Section : <b>Sciences de l'informatique</b></td><td>Chapitres : <b>Récursivité, fichiers, enregistrements</b> · Niveau <b>2</b></td></tr>
+  <tr><td colspan="3">Durée conseillée : <b>40 min</b> &nbsp;·&nbsp; Total : <b>6 points</b> &nbsp;·&nbsp; Les algorithmes sont écrits selon les conventions algorithmiques du Ministère.</td></tr>
+</table>
+<div class="mention">Exercice inédit d'entraînement, rédigé sur le modèle des sujets officiels — ce n'est pas un sujet officiel.</div>
+
+<main>
+  <h2 class="exo">Exercice <span class="pts-exo">(6 points)</span></h2>
+
+  <p>Soit l'algorithme de la fonction <code>Inconnue</code> suivant, où <code>n</code> est un entier positif ou nul et <code>b</code> un entier tel que $2 \leq b \leq 16$ :</p>
+<pre class="code algo">Fonction Inconnue (n , b : Entier) : Entier
+DEBUT
+    Si n = 0 Alors
+        Retourner 0
+    Sinon
+        Retourner (n Mod b) + Inconnue (n Div b , b)
+    FinSi
+FIN</pre>
+
+  <p><b>Travail demandé :</b></p>
+  <ol class="q">
+    <li>
+      <ol class="sq">
+        <li>Donner la suite des appels effectués lors de l'exécution de <code>Inconnue(23, 2)</code> ainsi que le résultat retourné. <span class="pts">(0,5 pt)</span></li>
+        <li>Combien d'appels de la fonction sont effectués lors de l'exécution de <code>Inconnue(156, 10)</code> ? Quel est le résultat retourné ? <span class="pts">(0,5 pt)</span></li>
+        <li>En déduire le rôle de la fonction <code>Inconnue</code>. <span class="pts">(0,5 pt)</span></li>
+      </ol>
+    </li>
+  </ol>
+
+  <p>Un entier $N$ strictement positif est dit <b>nombre de Harshad en base $b$</b> s'il est divisible par la somme des chiffres de son écriture en base $b$.</p>
+  <p><i>Exemples :</i></p>
+  <ul>
+    <li>$21$ s'écrit $10101$ en base $2$ ; la somme de ses chiffres est $1 + 0 + 1 + 0 + 1 = 3$ et $21$ est divisible par $3$ : $21$ est un nombre de Harshad en base $2$.</li>
+    <li>$47$ s'écrit $57$ en base $8$ ; la somme de ses chiffres est $5 + 7 = 12$ et $47$ n'est pas divisible par $12$ : $47$ n'est pas un nombre de Harshad en base $8$.</li>
+  </ul>
+
+  <ol class="q" start="2">
+    <li>
+      <ol class="sq">
+        <li>Vérifier que $156$ est un nombre de Harshad en base $10$. <span class="pts">(0,25 pt)</span></li>
+        <li>En faisant appel à la fonction <code>Inconnue</code>, écrire un algorithme d'une fonction <code>Harshad(n, b)</code> qui retourne <code>Vrai</code> si l'entier <code>n</code> est un nombre de Harshad en base <code>b</code> et <code>Faux</code> sinon. <span class="pts">(0,75 pt)</span></li>
+      </ol>
+    </li>
+  </ol>
+
+  <p>Un fichier texte <code>"Nombres.txt"</code>, déjà rempli et enregistré sur la racine du disque C, contient sur chaque ligne un entier $N$ strictement positif et une base $b$ ($2 \leq b \leq 16$) séparés par le caractère <code>";"</code>.</p>
+  <p>On se propose de générer, sur la racine du disque C, un fichier d'enregistrements <code>"Harshad.dat"</code> contenant les nombres de Harshad du fichier <code>"Nombres.txt"</code>. Chaque enregistrement est formé des champs suivants :</p>
+  <ul>
+    <li><code>nombre</code> : l'entier $N$ ;</li>
+    <li><code>base</code> : la base $b$ ;</li>
+    <li><code>quotient</code> : le quotient de $N$ par la somme de ses chiffres en base $b$.</li>
+  </ul>
+  <p><i>Exemple :</i></p>
+  <table class="bd" style="margin:0 auto">
+    <tr><th>Contenu du fichier "Nombres.txt"</th><th>Contenu du fichier "Harshad.dat"</th></tr>
+    <tr><td><pre class="code" style="margin:0">156;10
+23;2
+21;2
+47;8
+60;16
+255;16
+100;10</pre></td>
+    <td>
+      <table class="bd">
+        <tr><th>nombre</th><th>base</th><th>quotient</th></tr>
+        <tr><td>156</td><td>10</td><td>13</td></tr>
+        <tr><td>21</td><td>2</td><td>7</td></tr>
+        <tr><td>60</td><td>16</td><td>4</td></tr>
+        <tr><td>100</td><td>10</td><td>100</td></tr>
+      </table>
+    </td></tr>
+  </table>
+
+  <ol class="q" start="3">
+    <li>
+      <ol class="sq">
+        <li>Dresser le tableau de déclaration des nouveaux types nécessaires pour le fichier <code>"Harshad.dat"</code>. <span class="pts">(0,5 pt)</span></li>
+        <li>Écrire les instructions d'ouverture des deux fichiers <code>"Nombres.txt"</code> et <code>"Harshad.dat"</code> sachant que leurs noms logiques sont respectivement <code>Fn</code> et <code>Fh</code>. <span class="pts">(0,5 pt)</span></li>
+        <li>En faisant appel aux fonctions <code>Inconnue</code> et <code>Harshad</code>, écrire un algorithme d'une procédure <code>Generer(Fn, Fh)</code> qui permet de générer le fichier <code>Fh</code> à partir du fichier texte <code>Fn</code>. <span class="pts">(2,5 pts)</span></li>
+      </ol>
+    </li>
+  </ol>
+  <p style="font-size:9.5pt"><b>NB :</b> le candidat dresse le tableau de déclaration des objets de chaque module écrit.</p>
+</main>
+
+<footer class="pied">Modèle : Bac 2023 principale, Exercice 2 (fonction récursive à tracer) et Bac 2025 principale, Exercice 4 (fichier texte → fichier d'enregistrements) · Cours : Conventions algorithmiques du Ministère (2022), Taki — Fichiers · bac-info-trainer, 08/12/2026</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>
