@@ -12,12 +12,16 @@ def harshad(n, b):
 
 def generer(chemin_txt, chemin_dat):
     fn = open(chemin_txt, "r"); fh = open(chemin_dat, "wb")
-    for ch in fn.read().splitlines():
+    ch = fn.readline()
+    while ch != "":                       # Fin_fichier : chaîne vide (convention officielle)
+        if ch[len(ch) - 1] == "\n":
+            ch = ch[0:len(ch) - 1]
         p = ch.find(";")
         n = int(ch[0:p]); b = int(ch[p + 1:len(ch)])
         if harshad(n, b):
             e = {"nombre": n, "base": b, "quotient": n // inconnue(n, b)}
             pickle.dump(e, fh)
+        ch = fn.readline()
     fn.close(); fh.close()
 
 calls.clear(); print("Inconnue(23,2) =", inconnue(23, 2), "appels", calls)

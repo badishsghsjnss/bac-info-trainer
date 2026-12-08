@@ -43,8 +43,32 @@ FIN
 - TDO correct : 0,25 à 0,5 (perdu si absent ou faux).
 - Un algorithme différent mais correct reçoit tous les points. Une erreur de syntaxe isolée : −0,25.
 
+## Seulement ce que les conventions autorisent (règle officielle)
+
+Le document du Ministère *Implémentation en Python des conventions algorithmiques* (2022/2023, page 12) dit : « il est **fortement interdit** d'utiliser autres fonctions ne figurant pas dans la liste des fonctions énumérées dans le présent document ». Il précise aussi : « L'affichage d'un tableau T en python, doit se faire **élément par élément** et non pas avec l'instruction print(T) », et « Ne pas utiliser l'instruction **break** ». Source : `references/algo/taki/Conventions algorithmiques (Taki).md`.
+
+**Fonctions autorisées, et rien d'autre** (algorithme → Python) : `Arrondi` → `round`, `RacineCarré` → `sqrt`, `Aléa` → `randint`, `Ent` → `int`, `Abs` → `abs`, `Ord` → `ord`, `Chr` → `chr`, `Long` → `len`, `Pos` → `find`, `Convch` → `str`, `Estnum` → `isdecimal`, `Valeur` → `int`/`float`, `Sous_chaine` → `ch[d:f]`, `Effacer` → `ch[:d] + ch[f:]`, `Majus` → `upper`, fichiers `Ouvrir`/`Lire`/`Lire_ligne`/`Ecrire`/`Ecrire_nl`/`Fin_fichier`/`Fermer` (`open`, `readline`, `write`, `load`, `dump`, `close`), tableaux `array` de numpy, enregistrements `dict(champ = type, …)`.
+
+**Raccourcis interdits → ce qu'il faut écrire à la place** (dans les sujets, les corrigés et quand on corrige ma copie) :
+
+| Interdit | À écrire |
+|---|---|
+| `Écrire(M)` / `print(M)` / `print(T)` | deux boucles `Pour` imbriquées (ou une pour T), affichage case par case `Écrire(M[i, j], " ")`, `Écrire_nl("")` en fin de ligne |
+| `Lire(T)` / saisie d'un tableau d'un coup | une boucle `Pour`, `Lire(T[i])` case par case, avec contrôle de saisie si demandé |
+| `max(T)`, `min(T)`, `sum(T)`, `T.count(x)` | parcours avec une variable `max ← T[0]` / `s ← 0` / compteur |
+| `x in T`, `T.index(x)` | recherche séquentielle (ou dichotomique) avec `Tant que` / `Répéter` |
+| `T.sort()`, `sorted(T)`, `reverse()` | un tri du programme (bulles, sélection, insertion, Shell) écrit en entier |
+| `ch.split(";")`, `ch.replace`, `ch.count`, `ch.strip`, `ch.lower`, `ch[::-1]`, `join` | `Pos`, `Sous_chaine`, `Effacer`, `Long` et une boucle sur les caractères |
+| `bin(n)`, `hex(n)`, `int(ch, 2)` | divisions successives (`Mod`, `Div`) et puissances de la base |
+| `math.gcd`, `factorial`, `pow`, `**` sur réels | l'algorithme (Euclide, boucle de produit) |
+| `break`, `return` au milieu d'une boucle, `continue` | une condition d'arrêt dans `Tant que` / `Répéter … Jusqu'à` |
+| fonction qui retourne un tableau ou deux valeurs | procédure avec paramètres `@` (une fonction retourne **un seul** résultat de type simple) |
+| listes Python (`append`, `del`), `for x in T`, dictionnaire utilisé autrement que comme enregistrement | `array` de taille fixe, `Pour i de 0 à n − 1` ; un enregistrement s'implémente bien en `dict` (convention officielle) |
+
+Si un énoncé de bac introduit une nouvelle fonction, il en donne le rôle et la syntaxe : seule celle-là s'ajoute à la liste.
+
 ## Ce qu'il ne faut pas faire
 
 - Pas de Python dans le sujet ni dans le corrigé principal (Python seulement en annexe de vérification).
 - Pas l'ancien format `0) DEF FN … 1) …` ni « Analyser le problème » (antérieur à 2022).
-- Pas de structures hors conventions (`Pointer`, listes Python, dictionnaires, `break`).
+- Pas de structures hors conventions (`Pointer`, listes Python, `break` ; le `dict` sert seulement à implémenter un enregistrement).
