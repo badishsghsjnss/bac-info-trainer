@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Corrigé DS1 STI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 13mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: #111; font: 11pt/1.45 "Times New Roman", "Cambria", Georgia, serif; }
+  table.entete { width: 100%; border-collapse: collapse; margin-bottom: 4px; font: 10pt/1.3 Arial, sans-serif; }
+  table.entete td { border: 1.2px solid #111; padding: 5px 8px; text-align: center; vertical-align: middle; }
+  table.entete .gros { font-size: 13pt; font-weight: 700; letter-spacing: .03em; }
+  .mention { font: italic 8.5pt Arial, sans-serif; color: #555; text-align: center; margin: 2px 0 10px; }
+  .consigne { font-size: 10pt; border: 1px dashed #777; padding: 4px 8px; margin-bottom: 10px; }
+  h2.exo { font-size: 12pt; margin: 14px 0 4px; text-decoration: underline; break-after: avoid; }
+  h2.exo .pts-exo { font-weight: 400; text-decoration: none; display: inline-block; margin-left: 6px; }
+  h3.partie { font-size: 11pt; margin: 8px 0 2px; font-style: italic; break-after: avoid; }
+  p { margin: 3px 0 5px; text-align: justify; }
+  ol.q { list-style: none; counter-reset: q; padding-left: 0; margin: 4px 0; }
+  ol.q > li { counter-increment: q; position: relative; padding-left: 24px; margin: 4px 0; }
+  ol.q > li::before { content: counter(q) ")"; position: absolute; left: 0; font-weight: 700; }
+  /* <ol class="q" start="3"> reprend la numérotation à 3) après un texte intercalé */
+  ol.q[start="2"] { counter-reset: q 1; }
+  ol.q[start="3"] { counter-reset: q 2; }
+  ol.q[start="4"] { counter-reset: q 3; }
+  ol.q[start="5"] { counter-reset: q 4; }
+  ol.q[start="6"] { counter-reset: q 5; }
+  ol.q[start="7"] { counter-reset: q 6; }
+  ol.q[start="8"] { counter-reset: q 7; }
+  ol.sq { list-style: none; counter-reset: sq; padding-left: 0; margin: 2px 0; }
+  ol.sq > li { counter-increment: sq; position: relative; padding-left: 20px; margin: 3px 0; }
+  ol.sq > li::before { content: counter(sq, lower-alpha) "."; position: absolute; left: 0; font-weight: 700; }
+  ol.q > li, ol.sq > li { padding-right: 64px; }
+  ol.q > li:has(> ol.sq) { padding-right: 0; }
+  .pts { position: absolute; right: 0; top: 1px; font: 9.5pt Arial, sans-serif; color: #333; white-space: nowrap; }
+  figure { margin: 6px 0; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figure.d { float: right; width: 44%; margin: 0 0 6px 10px; }
+  figcaption { font: 9pt Arial, sans-serif; color: #333; }
+  table.don { border-collapse: collapse; margin: 6px auto; font-size: 10.5pt; }
+  table.don td, table.don th { border: 1px solid #111; padding: 3px 8px; text-align: center; }
+  .clear { clear: both; }
+  .saut-page { break-before: page; }
+  .fin { text-align: center; font-weight: 700; margin-top: 14px; }
+  /* Corrigé */
+  .rep { border-left: 3px solid #2f6fb3; background: #f3f7fc; padding: 4px 9px; margin: 4px 0 8px; break-inside: avoid; }
+  p:has(+ .rep) { break-after: avoid; }   /* le numéro de question reste avec sa réponse */
+  .note { float: right; font: 700 9.5pt Arial, sans-serif; color: #fff; background: #2f6fb3; border-radius: 3px; padding: 0 5px; margin-left: 8px; }
+  .hp { border-left: 3px solid #c0392b; background: #fdf0ee; padding: 4px 9px; margin: 6px 0; font-size: 10pt; }
+  table.bareme { border-collapse: collapse; width: 100%; font: 9.5pt Arial, sans-serif; margin: 6px 0; }
+  table.bareme td, table.bareme th { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  table.bareme th { background: #eef2f7; }
+  .katex-display { margin: 5px 0; }
+  /* Algo et STI : code, algorithmes, tableaux de déclaration, tables SQL */
+  pre.code { background: #f6f8fa; border: 1px solid #ccd; border-radius: 3px; padding: 5px 8px; margin: 4px 0 6px;
+             font: 9.5pt/1.4 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; break-inside: avoid; text-align: left; }
+  pre.algo { font-family: "Courier New", Consolas, monospace; background: #fffdf5; }
+  code { font: 9.5pt Consolas, "DejaVu Sans Mono", monospace; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
+  table.decl, table.bd { border-collapse: collapse; margin: 4px 0 8px; font-size: 10pt; }
+  table.decl td, table.decl th, table.bd td, table.bd th { border: 1px solid #111; padding: 2px 8px; text-align: left; }
+  table.decl th, table.bd th { background: #eef2f7; }
+  .cp { text-decoration: underline; font-weight: 700; }   /* clé primaire */
+  .ce::after { content: "#"; }                            /* clé étrangère */
+  .ligne { border-bottom: 1px dotted #777; height: 19px; margin: 0 0 2px; }   /* zone de réponse sur le sujet (STI) : répéter la div */
+  td.vide { min-width: 50px; }
+  footer.pied { margin-top: 14px; padding-top: 3px; border-top: 1px solid #bbb; font: 8pt Arial, sans-serif; color: #666; }
+</style>
+</head>
+<body>
+<table class="entete">
+  <tr><td colspan="3" class="gros">CORRIGÉ — DEVOIR DE SYNTHÈSE N°1 · STI · 4SI</td></tr>
+  <tr><td>Épreuve : <b>STI</b></td><td>Lycée Médenine · 10/12/2025</td><td>2 h · <b>20 points</b></td></tr>
+</table>
+<div class="mention">Corrigé proposé (pas le corrigé officiel du professeur). Syntaxe conforme à l'annexe officielle HTML5 / CSS3 / JS / SQL. La fonction Verifier() a été testée sous Node. Les points sont dans les cases bleues.</div>
+
+<main>
+  <h2 class="exo">Exercice 1 <span class="pts-exo">(1,5 point = 6 × 0,25)</span></h2>
+  <div class="rep"><span class="note">1,5</span>
+    <table class="bd">
+      <tr><th>Q</th><th>Proposition correcte</th><th>Pourquoi</th></tr>
+      <tr><td>1</td><td><code>onkeydown</code></td><td><code>onkeyup</code> se déclenche quand la touche est <i>relâchée</i>.</td></tr>
+      <tr><td>2</td><td><b>30</b></td><td>Sans attribut <code>value</code>, un range prend le milieu : (10 + 50) / 2 = 30.</td></tr>
+      <tr><td>3</td><td><code>margin: auto;</code></td><td><code>position: center</code> et <code>float: center</code> n'existent pas.</td></tr>
+      <tr><td>4</td><td><code>p {overflow: auto ; }</code></td><td><code>hidden</code> coupe le contenu, <code>visible</code> le laisse déborder.</td></tr>
+      <tr><td>5</td><td><code>let n=Math.trunc(Math.random()*41)+10 ;</code></td><td><code>random()</code> ∈ [0, 1[ → ×41 ∈ [0, 41[ → trunc ∈ {0…40} → +10 ∈ {10…50}.</td></tr>
+      <tr><td>6</td><td><code>…getElementById("idimag").src="image2.jpg"</code></td><td>L'attribut de l'image est <code>src</code>.</td></tr>
+    </table>
+  </div>
+
+  <h2 class="exo">Exercice 2 <span class="pts-exo">(2 points)</span></h2>
+  <p><b>1)</b> Règles de gestion entre CLIENT et COMMANDE</p>
+  <div class="rep"><span class="note">0,75</span>
+    <b>R1 :</b> Un client peut passer plusieurs commandes.<br>
+    <b>R2 :</b> Une commande est passée par un seul client.<br>
+    (La clé étrangère <code>NumCli#</code> est dans COMMANDE, côté « plusieurs ».)
+  </div>
+  <p><b>2)</b> Code de fidélité</p>
+  <div class="rep"><span class="note">0,75</span>
+    Fidelite (<span class="cp">CodeFid</span>, LibFid)<br>
+    Client (<span class="cp">NumCli</span>, NomCli, AdrCli, <span class="ce">CodeFid</span>)<br>
+    Fidelite contient les 3 lignes (TBC, très bon client), (BC, bon client), (MC, mauvais client). R1 : un client a <i>un seul</i> code → la clé étrangère va dans Client. R2 : un code peut être partagé → pas de UNIQUE sur CodeFid.
+  </div>
+  <p><b>3)</b> Un produit peut être vendu par plusieurs fournisseurs</p>
+  <div class="rep"><span class="note">0,75</span>
+    Fournisseur (<span class="cp">NumFour</span>, NomFour, AdrFour)<br>
+    Produit (<span class="cp">NumProd</span>, LibProd, PrixHT)<br>
+    Fournir (<span class="cp ce">NumProd</span>, <span class="cp ce">NumFour</span>)<br>
+    Un fournisseur fournit déjà plusieurs produits ; avec la nouvelle règle, la relation devient plusieurs-à-plusieurs. On enlève donc <code>NumFour#</code> de Produit et on crée une table d'association dont la clé primaire est composée des deux clés étrangères.
+  </div>
+  <div class="hp"><b>Remarque.</b> Les trois questions valent 3 × 0,75 = 2,25 points alors que l'exercice est annoncé sur 2 points.</div>
+
+  <h2 class="exo">Exercice 3 <span class="pts-exo">(base « Gestion_livraison »)</span></h2>
+  <p><b>1)</b> Clés primaires manquantes</p>
+  <div class="rep"><span class="note">0,5</span>Client : <b>Cli_id</b> · Véhicule : <b>Immatricule</b></div>
+
+  <p><b>2) a.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    La règle <b>R4</b> (« une commande est transportée par un seul véhicule ») n'est pas respectée. La table Commande ne contient aucune clé étrangère vers Véhicule (pas de champ <code>Immatricule</code>), donc on ne peut pas savoir quel véhicule transporte une commande.<br>
+    Les autres règles sont respectées : R1 → <code>Liv_id#</code> dans Commande ; R2, R3 → <code>Cli_id#</code> dans Commande ; R5 → <code>Cde_id#</code> dans Colis ; R6, R7 → <code>Liv_id#</code> dans Véhicule.
+  </div>
+
+  <p><b>2) b.</b> Table mère en haut, table fille à gauche</p>
+  <div class="rep"><span class="note">1,25</span>
+    <table class="bd">
+      <tr><th>Fille \ Mère</th><th>Livreur</th><th>Commande</th><th>Client</th><th>Colis</th><th>Véhicule</th></tr>
+      <tr><td><b>Livreur</b></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Commande</b></td><td>X</td><td></td><td>X</td><td></td><td>X</td></tr>
+      <tr><td><b>Client</b></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Colis</b></td><td></td><td>X</td><td></td><td></td><td></td></tr>
+      <tr><td><b>Véhicule</b></td><td>X</td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    5 croix × 0,25. Une table fille contient la clé étrangère qui pointe vers la clé primaire de la table mère. La croix Commande–Véhicule corrige l'anomalie.
+  </div>
+
+  <p><b>2) c.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+    Commande (<span class="cp">Cde_id</span>, Montant, Date_Cde, Quantité, <span class="ce">Liv_id</span>, <span class="ce">Cli_id</span>, <span class="ce">Immatricule</span>)<br>
+    Seule Commande change : on lui ajoute la clé étrangère <code>Immatricule#</code>, qui fait référence à Véhicule.
+  </div>
+
+  <p><b>3)</b> Type de contrainte d'intégrité</p>
+  <div class="rep"><span class="note">0,75</span>
+    <table class="bd">
+      <tr><th>Proposition</th><th>Type de la contrainte</th></tr>
+      <tr><td><code>PRIMARY KEY (Liv_id)</code></td><td>Contrainte d'entité (clé primaire)</td></tr>
+      <tr><td><code>Cli_id INT (4) REFERENCES Client (Cli_id)</code></td><td>Contrainte référentielle (clé étrangère)</td></tr>
+      <tr><td><code>Quantité INT (4) CHECK (Quantité &gt; 0)</code></td><td>Contrainte de domaine</td></tr>
+    </table>
+  </div>
+
+  <p><b>4)</b> Tel_Liv obligatoire et sans doublon</p>
+  <div class="rep"><span class="note">0,75</span>
+<pre class="code">ALTER TABLE Livreur
+MODIFY Tel_Liv VARCHAR (8) NOT NULL UNIQUE ;</pre>
+    Accepté aussi : <code>MODIFY Tel_Liv VARCHAR (8) NOT NULL ;</code> puis <code>ALTER TABLE Livreur ADD CONSTRAINT U_Tel UNIQUE (Tel_Liv) ;</code>. On garde le type <code>VARCHAR (8)</code> dans le MODIFY.
+  </div>
+
+  <p><b>5)</b> Montant = 8575.575</p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">ALTER TABLE Commande
+MODIFY Montant DECIMAL (7, 3) ;</pre>
+    <code>DECIMAL (6, 3)</code> donne 6 chiffres au total, dont 3 après la virgule, donc au plus 999.999. 8575.575 a 7 chiffres (4 + 3), il faut donc <code>DECIMAL (7, 3)</code>.
+  </div>
+
+  <p><b>6) a.</b> Table Zone</p>
+  <div class="rep"><span class="note">1,5</span>
+<pre class="code">CREATE TABLE Zone (
+  Zone_id INT AUTO_INCREMENT PRIMARY KEY,
+  Nom_Z VARCHAR (15) NOT NULL,
+  Code_Postal INT (4) CHECK (Code_Postal BETWEEN 4100 AND 4199)
+) ;</pre>
+    Zone_id 0,5 · Nom_Z 0,25 · Code_Postal 0,75. « 41 suivi de deux chiffres » donne exactement l'intervalle 4100 → 4199. <code>AUTO_INCREMENT</code> n'est pas dans l'annexe, mais l'énoncé le demande (syntaxe MySQL).
+  </div>
+
+  <p><b>6) b.</b> Livreur → Zone</p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">ALTER TABLE Livreur
+ADD Zone_id INT ;
+ALTER TABLE Livreur
+ADD CONSTRAINT FK_Zone FOREIGN KEY (Zone_id) REFERENCES Zone (Zone_id) ;</pre>
+    R7 + R8 : la clé étrangère va dans Livreur (côté « plusieurs »). Il faut d'abord <b>créer</b> la colonne Zone_id, qui n'existe pas encore dans Livreur, puis la déclarer comme clé étrangère.
+  </div>
+
+  <p><b>7)</b> Supprimer l'adresse du livreur</p>
+  <div class="rep"><span class="note">0,25</span>
+<pre class="code">ALTER TABLE Livreur
+DROP Adress_Liv ;</pre>
+    Dans le <code>CREATE TABLE</code> de la page 9, la colonne s'appelle <code>Adress_Liv</code> (sans « e ») ; sur le schéma elle s'appelle <code>Adresse_Liv</code>. Les deux réponses devraient être acceptées.
+  </div>
+
+  <p><b>8)</b> Montant positif, 100 par défaut</p>
+  <div class="rep"><span class="note">1</span>
+<pre class="code">ALTER TABLE Commande
+MODIFY Montant DECIMAL (7, 3) DEFAULT 100 ;
+ALTER TABLE Commande
+ADD CONSTRAINT CK_Montant CHECK (Montant &gt; 0) ;</pre>
+    DEFAULT 0,5 · CHECK 0,5. En une seule requête : <code>MODIFY Montant DECIMAL (7, 3) DEFAULT 100 CHECK (Montant &gt; 0) ;</code>.
+  </div>
+  <div class="hp"><b>Remarque.</b> Les questions de l'exercice 3 totalisent 8 points (0,5 + 0,5 + 1,25 + 0,5 + 0,75 + 0,75 + 0,5 + 1,5 + 0,5 + 0,25 + 1) alors qu'il est annoncé sur 7 points.</div>
+
+  <h2 class="exo">Exercice 4 : Développement Web <span class="pts-exo">(9,5 points)</span></h2>
+  <h3 class="partie">Partie 1 — A) page index.html</h3>
+  <p><b>1)</b> Ligne 5 et fonction desactiver</p>
+  <div class="rep"><span class="note">1</span>
+<pre class="code">5   &lt;body onload="desactiver()"&gt;
+
+function desactiver () {
+  bt1 = document.getElementById("bt1");
+  bt1.disabled = true; }</pre>
+    <code>onload</code> 0,5 · <code>disabled = true</code> 0,5. JavaScript distingue majuscules et minuscules : la fonction s'appelle <code>desactiver</code>, il faut donc l'écrire ainsi dans <code>onload</code> (pas « Desactiver »).
+  </div>
+
+  <p><b>2)</b> Colorer en jaune au focus</p>
+  <div class="rep"><span class="note">1</span>
+<pre class="code">11  onfocus="colorer()"
+
+function colorer () {
+  Log = document.getElementById("Log");
+  Log.style.backgroundColor = "yellow"; }</pre>
+  </div>
+
+  <p><b>3)</b> Majuscules quand le champ perd le focus</p>
+  <div class="rep"><span class="note">1</span>
+<pre class="code">11  onblur="convertir()"
+
+function convertir () {
+  Log = document.getElementById("Log");
+  Log.value = Log.value.toUpperCase(); }</pre>
+    La ligne 11 complète est donc : <code>onfocus="colorer()" onblur="convertir()" &gt;&lt;output id="msg1"&gt;&lt;/output&gt;</code>. Il faut réaffecter <code>Log.value</code> : <code>toUpperCase()</code> seul ne modifie pas le champ.
+  </div>
+
+  <h3 class="partie">B) Fonction Verifier()</h3>
+  <div class="rep"><span class="note">3</span>
+    <table class="bd">
+      <tr><th>Tâche</th><th>Condition(s) ou instruction(s)</th><th>Pts</th></tr>
+      <tr><td>n°1</td><td><code>let log = Ch1.value; let mdp = Ch2.value;</code></td><td>0,5</td></tr>
+      <tr><td>n°2</td><td><code>log.length != 4 || !(log.charAt(0).toUpperCase() &gt;= "A" &amp;&amp; log.charAt(0).toUpperCase() &lt;= "Z") || isNaN(log.substr(1, 3)) || log.indexOf(" ") != -1</code></td><td>1</td></tr>
+      <tr><td>n°3</td><td><code>.innerHTML</code></td><td>0,25</td></tr>
+      <tr><td>n°4</td><td><code>.style.color</code></td><td>0,25</td></tr>
+      <tr><td>n°5</td><td><code>mdp.length != 4 || isNaN(mdp) || mdp.indexOf(" ") != -1</code></td><td>0,5</td></tr>
+      <tr><td>n°6</td><td><code>!(a &amp;&amp; b)</code></td><td>0,5</td></tr>
+    </table>
+    Tâche 2 : la condition décrit une <b>erreur</b> (le <code>if</code> affiche « Erreur Login »), d'où les <code>||</code>. Le test d'espace est nécessaire, car <code>isNaN(" 12")</code> vaut <code>false</code>.<br>
+    Tâche 6 : le bouton est actif (<code>disabled = false</code>) seulement si <code>a</code> <b>et</b> <code>b</code> sont vrais.<br>
+    Testé : A123 / 4567 → ok, ok, bouton actif ; 1234, AB12, A12, « A 12 » → Erreur Login ; « 45 6 », 456, 45a7 → Erreur Mot de passe, bouton désactivé.
+  </div>
+  <div class="hp"><b>Attention.</b> (1) La ligne <code>getElementById("MDP")</code> du script ne trouve rien, car l'id dans le HTML (ligne 12) est <code>"Mdp"</code> ; il faut écrire <code>"Mdp"</code>. (2) <code>isNaN</code> accepte aussi « 1.25 » ou « A1.5 » ; la réponse attendue au niveau du devoir est quand même celle avec <code>isNaN</code>. Une version stricte testerait chaque caractère avec <code>c &gt;= "0" &amp;&amp; c &lt;= "9"</code>. (3) Pour appeler Verifier() « suite aux changements », on ajoute <code>oninput="Verifier()"</code> aux lignes 11 et 13.</div>
+
+  <h3 class="partie">C) CSS (fichier mestyles.css)</h3>
+  <div class="rep"><span class="note">1,5</span>
+    <table class="bd">
+      <tr><th>Description</th><th>Code CSS</th></tr>
+      <tr><td>Boutons Connexion et Mot de passe oublié</td><td><pre class="code">.bt { border: 2px solid blue;
+      border-radius: 10px; }</pre></td></tr>
+      <tr><td>Les zones de saisie de classe « input » (login et mot de passe) ont une marge extérieure basse de 10 px et une marge intérieure (espacement interne) de 10 px.</td><td><code>.input { margin-bottom: 10px; padding: 10px; }</code></td></tr>
+      <tr><td>Effet au survol du logo</td><td><pre class="code">#logo { transition: 3s; }
+#logo:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+  filter: blur(2px); }</pre></td></tr>
+    </table>
+    0,5 par ligne. Les deux boutons ont <code>class="bt"</code>, d'où <code>.bt</code> ; le logo a <code>id="logo"</code>, d'où <code>#logo</code>. On met <code>transition</code> sur <code>#logo</code> (et pas seulement dans <code>:hover</code>) pour que l'effet soit animé aussi quand la souris quitte le logo. Accepté aussi : <code>border: 2px solid blue</code> écrit avec <code>border-width</code>, <code>border-style</code> et <code>border-color</code>.
+  </div>
+
+  <h3 class="partie">Partie 2 — page AjoutColis.html</h3>
+  <p><b>1)</b></p>
+  <div class="rep"><span class="note">1</span>
+    <table class="bd">
+      <tr><th></th><th>Proposition correcte</th><th>Pourquoi</th></tr>
+      <tr><td>a</td><td><code>&lt;input type="date" id="DC" class="C1"&gt;</code></td><td>« date-now » et « date-local » ne sont pas des types (seul <code>datetime-local</code> existe).</td></tr>
+      <tr><td>b</td><td><code>&lt;input id="Pds" min="1" max="130" type="range"&gt;</code></td><td>La figure montre une barre à curseur.</td></tr>
+      <tr><td>c</td><td><code>mois = new Date(…("DC").value).getMonth()+1;</code></td><td><code>value</code> est une chaîne : il faut un objet Date ; <code>getMonth()</code> renvoie 0 à 11.</td></tr>
+      <tr><td>d</td><td>la 3<sup>e</sup> : <code>getElementsByName("R")</code> puis <code>R[0].checked==true</code></td><td><code>getElementsByName</code> renvoie un <b>tableau</b> ; R1 (Oui) est l'indice 0.</td></tr>
+    </table>
+    (d) : dans l'énoncé, la 3<sup>e</sup> proposition affecte <code>R1</code> puis teste <code>R</code>, et <code>If</code> s'écrit <code>if</code> en JavaScript. C'est quand même la seule démarche correcte.
+  </div>
+
+  <p><b>2) a.</b> Événement</p>
+  <div class="rep"><span class="note">0,5</span>
+    Réponse attendue : <code>onchange="Poids()"</code> (seule proposition liée à un changement de valeur).<br>
+    Pour un affichage <b>instantané</b> pendant le déplacement du curseur, le bon événement est <code>oninput</code> : <code>onchange</code> ne se déclenche qu'au relâchement du curseur. <code>oninput</code> n'est pas proposé.
+  </div>
+  <p><b>2) b.</b></p>
+  <div class="rep"><span class="note">0,5</span>
+<pre class="code">function Poids(){
+  p = document.getElementById("Pds").value;
+  document.getElementById("P").innerHTML = p; }</pre>
+    Si la zone « P » est un <code>&lt;output&gt;</code>, <code>.value = p</code> est aussi juste.
+  </div>
+
+  <h3 class="partie">Barème du devoir</h3>
+  <table class="bareme">
+    <tr><th>Ex 1</th><th>Ex 2</th><th>Ex 3</th><th>Ex 4 · A</th><th>Ex 4 · B</th><th>Ex 4 · C</th><th>Ex 4 · Partie 2</th><th>Total annoncé</th></tr>
+    <tr><td>1,5</td><td>2 <small>(questions : 2,25)</small></td><td>7 <small>(questions : 8)</small></td><td>3</td><td>3</td><td>1,5</td><td>2</td><td><b>20</b></td></tr>
+  </table>
+  <div class="hp"><b>Pièges fréquents.</b> <code>onkeyup</code> au lieu de <code>onkeydown</code> ; oublier <code>+10</code> dans <code>random</code> ; mettre la clé étrangère du côté « 1 » ; <code>DECIMAL(6,3)</code> au lieu de <code>(7,3)</code> ; ajouter une clé étrangère sans avoir créé la colonne ; <code>&amp;&amp;</code> au lieu de <code>||</code> dans une condition d'erreur ; <code>getMonth()</code> sans <code>+1</code>.</div>
+</main>
+
+<footer class="pied">Sujet : Devoir de synthèse n°1, STI, 4SI 02, Lycée Médenine (10/12/2025) · Corrigé : bac-info-trainer, 08/12/2026 · Référence : annexe officielle HTML5 / CSS3 / JS / SQL</footer>
+
+<script>
+  window.__ficheReady = false;
+  window.addEventListener('load', async () => {
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+        throwOnError: false
+      });
+    } catch (e) { console.warn('KaTeX indisponible', e); }
+    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    await document.fonts.ready;
+    window.__ficheReady = true;
+  });
+</script>
+</body>
+</html>
